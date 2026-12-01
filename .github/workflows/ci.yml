@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'freebuff/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Shared by every job: the Tauri 2 Linux toolchain plus unzip for the pinned
+  # Xray runtime archive.
+  LINUX_BUILD_DEPS: >-
+    build-essential curl wget file unzip libwebkit2gtk-4.1-dev libxdo-dev
+    libssl-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+    libdbus-1-dev libsoup-3.0-dev
+
+jobs:
+  frontend:
+    name: Frontend syntax and UI contracts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript
+        run: node --check ui/app.js
+      - name: Frontend and native contract tests
+        run: node --test tests/*.test.mjs
+
+  rust:
+    name: Rust format, check and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install Linux build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y $LINUX_BUILD_DEPS
+      - name: Fetch and verify the pinned Xray runtime
+        run: bash scripts/setup-runtime.sh
+      - name: Check Rust formatting
+        run: cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
+      - name: Cargo check
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+      - name: Rust unit tests and Xray configuration acceptance
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  package-linux:
+    name: Build .deb and .AppImage
+    needs: [frontend, rust]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install Linux build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y $LINUX_BUILD_DEPS
+      - name: Fetch and verify the pinned Xray runtime
+        run: bash scripts/setup-runtime.sh
+      - name: Build Tauri .deb and .AppImage
+        run: npx --yes @tauri-apps/cli@2 build
+      - name: Install, verify the bundled engine and uninstall the package
+        run: bash scripts/smoke-package.sh
+      - name: Package artefacts and checksums
+        run: bash scripts/package-linux.sh
+      - name: Upload Linux installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: ByMeVPN-Linux-Installers
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

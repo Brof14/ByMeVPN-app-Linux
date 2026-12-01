@@ -1,57 +1,101 @@
 # ByMeVPN for Linux
 
-Native Linux desktop port of [ByMeVPN for Windows](https://github.com/Brof14/ByMeVPN-app-windows).
+A Linux desktop client for the ByMeVPN service, built with **Tauri 2**, **Rust**, and the same lightweight HTML/CSS/JavaScript interface as the desktop client it was ported from.
 
-The **HTML/CSS/JS UI is carried across from Windows**, with the same screens and backend API contract. The desktop shell is **Tauri 2 / Rust**; the Linux tunnel engine is **sing-box**, using TUN and VLESS + REALITY.
+The interface, screens, navigation, texts, animations, settings and account/VPN flows are carried over one-to-one. Only the platform layer differs: the engine, the tunnel device, routing, autostart, the URI scheme, the tray and the updater are Linux-native.
 
-> **Experimental preview, not a security-certified VPN.** Linux tunnelling, DNS/IPv6 leaks, rollback on network failure, and all billing/account flows require acceptance tests on real Linux machines. This port intentionally does not claim an effective kill switch.
+> **Status:** experimental, not certified leak-free. TUN routing, IPv6/DNS leak behaviour, suspend/resume and billing acceptance still require testing on real Linux machines. See [`docs/LINUX_RELEASE_GATE.md`](docs/LINUX_RELEASE_GATE.md).
+
+## Install
+
+Download from [Releases](https://github.com/Brof14/ByMeVPN-app-Linux/releases):
+
+```bash
+# Debian / Ubuntu
+sudo apt install ./ByMeVPN_<version>_amd64.deb
+
+# Any distribution, no installation
+chmod +x ByMeVPN_<version>_amd64.AppImage
+./ByMeVPN_<version>_amd64.AppImage
+```
+
+Verify with `sha256sum -c SHA256SUMS.txt`.
+
+Both packages ship the pinned, hash-verified Xray-core engine and its routing databases.
+
+## TUN privileges
+
+Creating a TUN device and installing routes needs `CAP_NET_ADMIN`. The interface itself must **not** run as root. Grant the capability to the engine once:
+
+```bash
+sudo setcap cap_net_admin,cap_net_raw+ep /usr/lib/ByMeVPN/vendor/runtime/linux-x64/xray
+# or, from a checkout:
+sudo scripts/enable-tun.sh
+```
+
+Without the grant the client launches the engine through `pkexec`, which shows the desktop authentication dialog on every connection. This is a system-level security decision, not a sandbox: keep the engine root-owned, update it, and reapply the capability after a package update replaces it.
+
+Session tokens are stored in the system keyring through Secret Service (GNOME Keyring or KWallet), so an active D-Bus secrets provider is required.
+
+## Supported nodes
+
+VLESS with TCP, gRPC, WebSocket, HTTPUpgrade and XHTTP transports over REALITY, TLS or no encryption (including VLESS Encryption), plus Hysteria 2 with optional Salamander obfuscation. Nodes the pinned core cannot run stay disabled in the server list instead of failing at connect time.
 
 ## Build
 
-On Ubuntu 24.04 / Debian-compatible Linux:
+Ubuntu 24.04 / Debian:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential pkg-config curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libwebkit2gtk-4.1-dev libdbus-1-dev
+sudo apt-get install -y build-essential curl wget file unzip libwebkit2gtk-4.1-dev \
+  libxdo-dev libssl-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev \
+  libdbus-1-dev libsoup-3.0-dev
 ```
 
-Install the current stable Rust toolchain, Node.js 22+, then:
+Install the stable Rust toolchain and Node.js 22+, then:
 
 ```bash
+bash scripts/setup-runtime.sh          # pinned, SHA256-verified Xray engine
 node --check ui/app.js
-node --test tests/frontend-contract.test.mjs
+node --test tests/*.test.mjs
+cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
 cargo check --manifest-path src-tauri/Cargo.toml
-npx --yes @tauri-apps/cli@2 build
+cargo test --manifest-path src-tauri/Cargo.toml
+npx --yes @tauri-apps/cli@2 build       # .deb and .AppImage
+bash scripts/smoke-package.sh           # install, verify engine, uninstall
+bash scripts/package-linux.sh           # dist/ + SHA256SUMS.txt
 ```
 
-The build produces `.deb` and `.AppImage` under `src-tauri/target/release/bundle/`.
+Output: `src-tauri/target/release/bundle/deb/` and `.../appimage/`.
 
-## VPN runtime prerequisite
+## Linux integration points
 
-For VPN connections, install **sing-box 1.14+** from the [official distribution](https://sing-box.sagernet.org/installation/package-manager/). The application only executes `/usr/bin/sing-box` or `/usr/local/bin/sing-box`; it will not download or silently execute arbitrary user-provided binaries.
+| Concern | Implementation |
+| --- | --- |
+| Data and settings | `$XDG_DATA_HOME/ByMeVPN` (default `~/.local/share/ByMeVPN`) |
+| Autostart | `~/.config/autostart/bymevpn.desktop` |
+| Deep links | `bymevpn://` via a user `.desktop` entry registered with `xdg-mime` |
+| Tray | StatusNotifierItem/AppIndicator through Tauri's tray icon |
+| External links, e-mail | `xdg-open` |
+| Engine supervision | one process group per engine, killed on exit |
+| Routes | TUN device `ByMeVPN`, `ip route`/`ip link`, removed on disconnect |
+| Updates | this repository's Releases: `.AppImage` self-replace, `.deb` via `pkexec dpkg -i` |
 
-Linux TUN/routing needs elevated network capabilities; the GUI must **not** run as root. A privileged administrator can provision the system-owned engine explicitly:
+## Structure
 
-```bash
-sudo apt-get install -y libcap2-bin
-sudo setcap cap_net_admin,cap_net_raw+ep /usr/bin/sing-box
-getcap /usr/bin/sing-box
-```
+- `ui/` — the interface: `app.js`, `index.html`, `styles.css`, `desktop-layout.css`, `mobile-parity.css`, fonts and artwork.
+- `src-tauri/src/` — the native client: account API, tunnel lifecycle, engine supervision, routing health, updater, desktop integration.
+- `scripts/` — runtime setup, packaging, package smoke test, diagnostics.
+- `tests/` — Node contracts over the UI and the native sources.
 
-This grants network capabilities to any permitted caller of that engine; it is a system-level security decision, **not a sandbox**. Keep the engine root-owned, update it promptly, and reapply capabilities after a package update if needed. For production, use a dedicated root-owned helper with narrowly scoped policy authorization and crash-safe routing rollback instead.
+## Security
 
-The desktop uses Secret Service (GNOME Keyring / KWallet backend) to protect session tokens. It needs an active D-Bus secrets provider.
-
-The application currently supports VLESS TCP + REALITY nodes only. Hysteria2 and other unsupported protocol nodes remain disabled.
-
-## Features and limitations
-
-Login, registration, Telegram session, subscriptions, trial, plans, payments, account overview, server selector, device UI, settings, and RU/EN UI follow the Windows client. API operations depend on the actual server implementation; unsupported remote operations remain visibly unavailable rather than simulated.
-
-On Linux, auto-start writes a desktop entry under `~/.config/autostart/` and external URLs open with `xdg-open`. Do not conflate successful compilation with a live network test. See `docs/LINUX_RELEASE_GATE.md`.
+Never commit passwords, API tokens, subscription URLs or VPN keys. Do not disable TLS verification. Report security issues to `support@bymevpn.com`.
 
 ## References
 
-- [Windows application (design source)](https://github.com/Brof14/ByMeVPN-app-windows)
-- [sing-box TUN](https://sing-box.sagernet.org/configuration/inbound/tun/)
-- [sing-box VLESS](https://sing-box.sagernet.org/configuration/outbound/vless/)
+- [Xray-core TUN inbound](https://xtls.github.io/en/config/inbounds/tun.html)
+- [Xray-core VLESS outbound](https://xtls.github.io/en/config/outbounds/vless.html)
+- [XDG Base Directory specification](https://specifications.freedesktop.org/basedir-spec/latest/)
+- [XDG autostart specification](https://specifications.freedesktop.org/autostart-spec/latest/)
+- [sing-box is not used](docs/LINUX_PORT.md) — the client keeps the same engine as the desktop original.

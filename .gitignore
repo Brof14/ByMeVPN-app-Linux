@@ -4,11 +4,11 @@
 /runtime/
 /vendor/downloads/
 /vendor/runtime/
-*.exe
-*.msi
 /dist/
 .env
 .env.*
 !.env.example
 *.log
 *.tmp
+.ref-windows/
+.purecheck/

@@ -1,0 +1,880 @@
+/* Desktop control details; the Android screen composition stays consistent at every window size. */
+
+.server-latency-help {
+  margin: -7px 12px 16px;
+  color: #6d86ab;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#tab-home .mobile-verification-notice,
+#tab-home .connection-error {
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: text;
+}
+#tab-home .mobile-health-button { min-height: 44px; font-size: 14px; }
+.mobile-vpn-health-modal .mobile-health-results { font-size: 14px; }
+#tab-home .mobile-verification-notice {
+  max-width: 380px;
+  margin: 10px 0 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(88, 122, 178, .28);
+  border-radius: 12px;
+  background: rgba(20, 40, 78, .22);
+  color: #9eb4d4;
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+#tab-home .mobile-verification-notice p { margin: 0; }
+#tab-home .mobile-health-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 5px 11px;
+  border: 1px solid rgba(88, 122, 178, .5);
+  border-radius: 9px;
+  background: rgba(88, 122, 178, .12);
+  color: #cfe1f7;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#tab-home .mobile-health-button:hover { background: rgba(88, 122, 178, .22); }
+#tab-home .mobile-health-button:focus-visible { outline: 2px solid #2ee9b8; outline-offset: 3px; }
+.mobile-vpn-health-modal .mobile-health-results {
+  margin: 15px 0;
+  padding: 13px 15px;
+  border: 1px solid #19315c;
+  border-radius: 13px;
+  background: #0a1632;
+  color: #b3d5ee;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.65;
+  user-select: text;
+}
+.mobile-vpn-health-modal #btn-vpn-health-refresh {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 12px;
+}
+
+/* Account management: restrained desktop sections, Android brand colors.
+   The same markup reflows to one column when the WebView is narrow. */
+.account-settings-dialog {
+  width: min(720px, 100vw);
+  max-width: 100vw;
+  max-height: min(88dvh, 680px);
+  margin: 0;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border: 1px solid #1c3566;
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--bg-deep);
+  box-shadow: 0 24px 80px rgba(3, 10, 28, .58);
+  scrollbar-width: thin;
+}
+#modal-account-settings {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.account-settings-dialog::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 18px;
+  border-radius: 999px;
+  background: #2b4d82;
+}
+.account-settings-dialog .account-settings-dialog-head {
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.account-settings-dialog-head > div:first-child { flex: 1; min-width: 0; }
+.account-settings-overline {
+  display: block;
+  margin-bottom: 6px;
+  color: #2ee9b8;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+}
+.account-settings-dialog-head h3 {
+  margin: 0;
+  color: #f0f6ff;
+  font-size: 20px;
+  letter-spacing: -.65px;
+  font-weight: 730;
+}
+.account-settings-intro {
+  margin: 7px 0 0;
+  color: #9eb4d4;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.account-settings-dialog .btn-modal-close {
+  flex: 0 0 34px;
+  background: rgba(158, 180, 212, .08);
+  border-radius: 11px;
+  color: #9eb4d4;
+}
+.account-settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 85px;
+  margin-bottom: 22px;
+  padding: 15px 17px;
+  border: 1px solid #2b4d82;
+  border-radius: 18px;
+  background: linear-gradient(105deg, rgba(0, 216, 255, .21), rgba(26, 43, 76, .82));
+}
+.account-settings-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: rgba(46, 233, 184, .15);
+  color: #b3d5ee;
+}
+.account-settings-avatar svg { width: 25px; height: 25px; }
+.account-settings-profile-copy {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.account-settings-profile-copy strong {
+  overflow: hidden;
+  color: #f0f6ff;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-settings-profile-copy span {
+  overflow: hidden;
+  color: #9eb4d4;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-settings-profile-check {
+  display: grid;
+  flex: 0 0 27px;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: rgba(46, 233, 184, .14);
+  color: #b3d5ee;
+  font-weight: 800;
+}
+.account-settings-dialog .account-settings-button-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.account-settings-section {
+  min-width: 0;
+}
+.account-settings-section.security {
+  grid-column: 1 / -1;
+}
+.account-settings-section h4 {
+  margin: 0 0 9px 4px;
+  color: #9eb4d4;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .4px;
+}
+.account-settings-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #19315c;
+  border-radius: 16px;
+  background: rgba(3, 19, 38, .75);
+}
+.account-settings-action {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 59px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #eaf4ff;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease;
+}
+.account-settings-action:hover { background: rgba(158, 180, 212, .12); }
+.account-settings-action:focus-visible {
+  outline: 2px solid #2ee9b8;
+  outline-offset: -2px;
+}
+.account-settings-action-icon {
+  display: grid;
+  flex: 0 0 35px;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(46, 233, 184, .12);
+  border-radius: 11px;
+  background: rgba(46, 233, 184, .08);
+  color: #9eb4d4;
+}
+.account-settings-section.billing .account-settings-action-icon {
+  background: rgba(96, 153, 236, .12);
+  color: #b3d5ee;
+}
+.account-settings-section.help .account-settings-action-icon {
+  background: rgba(156, 125, 218, .11);
+  color: #b3d5ee;
+}
+.account-settings-section.security .account-settings-rows {
+  display: flex;
+  flex-direction: column;
+}
+.account-settings-section.security .account-settings-action-icon {
+  background: rgba(158, 180, 212, .09);
+  color: #b3d5ee;
+}
+.account-settings-action-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.account-settings-action-copy strong {
+  color: #f0f6ff;
+  font-size: 12.5px;
+  font-weight: 660;
+  line-height: 1.3;
+}
+.account-settings-action-copy small {
+  color: #9eb4d4;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.account-settings-chevron {
+  flex: 0 0 auto;
+  color: #6d86ab;
+  font-size: 23px;
+  line-height: 1;
+}
+.account-settings-danger .account-settings-action-icon {
+  border-color: rgba(218, 119, 128, .16);
+  background: rgba(218, 119, 128, .10) !important;
+  color: #ff8f96 !important;
+}
+.account-settings-danger .account-settings-action-copy strong { color: #ff8f96; }
+.account-settings-danger:hover { background: rgba(198, 84, 92, .12); }
+.account-settings-profile-card {
+  margin: 0 0 18px;
+  padding: 15px 16px 10px;
+  border: 1px solid #1c3566;
+  border-radius: 18px;
+  background: #0a1632;
+}
+.account-settings-profile-card h4 {
+  margin: 0 0 8px;
+  color: #2ee9b8;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.account-settings-profile-card dl { display: flex; flex-direction: column; }
+.account-settings-profile-card dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(28, 53, 102, .68);
+}
+.account-settings-profile-card dl > div:last-child { border-bottom: 0; }
+.account-settings-profile-card dt {
+  color: #9eb4d4;
+  font-size: 12px;
+}
+.account-settings-profile-card dd {
+  max-width: 65%;
+  color: #f0f6ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.account-settings-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(28, 53, 102, .68);
+  color: #9eb4d4;
+  font-size: 12px;
+}
+.account-copy-id {
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 1px solid rgba(46, 233, 184, .24);
+  border-radius: 9px;
+  background: rgba(46, 233, 184, .08);
+  color: #b3d5ee;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.account-copy-id:hover:not(:disabled) { background: rgba(46, 233, 184, .16); }
+.account-copy-id:focus-visible { outline: 2px solid #2ee9b8; outline-offset: 2px; }
+.account-copy-id:disabled { opacity: .5; cursor: not-allowed; }
+.account-settings-refresh {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 16px;
+  border-radius: 14px;
+}
+.account-settings-text-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 6px 0 4px;
+}
+.account-settings-text-action {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #ff8f96;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.account-settings-text-action:hover { background: rgba(198, 84, 92, .10); }
+.account-settings-text-action:focus-visible { outline: 2px solid #2ee9b8; outline-offset: 2px; }
+
+/* Boolean "off" and absent metadata are not payment failures. */
+.renewal-status-neutral {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #1c3566;
+  border-radius: 9px;
+  background: rgba(158, 180, 212, .10);
+  color: #9eb4d4;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 550;
+}
+#tab-home .status-check-icon.verification-pending { display: none; }
+@media (max-width: 700px) {
+  .account-settings-dialog {
+    width: min(520px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: 94dvh;
+    padding: 19px 16px;
+    border-radius: 19px;
+  }
+  .account-settings-dialog .account-settings-button-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .account-settings-section.security .account-settings-rows {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-settings-action { transition: none; }
+}
+
+/* Desktop workspace layout: Android colors and features, native desktop navigation. */
+:root {
+  --desktop-sidebar-width: 212px;
+  --desktop-overlay: rgba(5, 12, 24, .68);
+  --desktop-dialog-shadow: 0 28px 90px rgba(3, 10, 28, .52);
+}
+
+@media (min-width: 760px) {
+  .app-shell-layout {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .app-shell-layout .app-sidebar {
+    position: relative;
+    inset: auto;
+    flex: 0 0 var(--desktop-sidebar-width);
+    width: var(--desktop-sidebar-width);
+    height: 100%;
+    margin: 0;
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    z-index: 1;
+    border: 0;
+    border-right: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+  }
+
+  .app-shell-layout .sidebar-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 9px 26px;
+  }
+
+  .app-shell-layout .sidebar-brand-text { font-size: 18px; }
+  .app-shell-layout .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+    height: auto;
+  }
+
+  .app-shell-layout .sidebar-tab {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    gap: 12px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: left;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+
+  .app-shell-layout .sidebar-tab .tab-icon {
+    display: grid;
+    flex: 0 0 22px;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    color: inherit;
+  }
+
+  .app-shell-layout .sidebar-tab .tab-icon svg { width: 20px; height: 20px; }
+  .app-shell-layout .sidebar-tab:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+  .app-shell-layout .sidebar-tab.active {
+    border-color: var(--border-neon-green);
+    background: var(--bg-card-selected);
+    color: var(--neon-green);
+  }
+
+  .app-shell-layout .sidebar-tab.active::after { display: none; }
+  .app-shell-layout .sidebar-tab.active::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--neon-green);
+  }
+
+  .app-shell-layout .sidebar-tab:focus-visible {
+    outline: 2px solid var(--neon-green);
+    outline-offset: 2px;
+  }
+
+  .app-shell-layout .app-main-frame {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .app-shell-layout .app-top-header {
+    display: flex;
+    flex: 0 0 66px;
+    align-items: center;
+    width: 100%;
+    height: 66px;
+    min-height: 66px;
+    margin: 0;
+    padding: 0 clamp(22px, 3vw, 40px);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-deep);
+  }
+
+  .app-shell-layout #mobile-header-brand { display: none; }
+  .app-shell-layout #page-title.hidden { display: block !important; }
+  .app-shell-layout #page-title { font-size: 22px; letter-spacing: -.4px; }
+  .app-shell-layout #vpn-active-pill.hidden { display: none !important; }
+  .app-shell-layout #vpn-active-pill:not(.hidden) { display: inline-flex !important; }
+
+  .app-shell-layout .app-tab-pages {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    padding: 22px clamp(22px, 3vw, 42px) 36px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .app-shell-layout .app-tab-pages > .tab-content:not(#tab-home) {
+    width: min(100%, 1160px);
+    max-width: 1160px;
+    margin-inline: auto;
+    padding: 2px 0 24px;
+  }
+
+  .app-shell-layout:has(#tab-pricing.active) .app-top-header,
+  .app-shell-layout:has(#tab-pricing.active) .app-sidebar { display: flex; }
+  .app-shell-layout:has(#tab-pricing.active) .app-main-frame { height: 100%; }
+  .app-shell-layout:has(#tab-pricing.active) #tab-pricing { padding: 0 0 28px; }
+
+  .app-shell-layout .home-cards-duo,
+  .app-shell-layout .account-top-cards-row,
+  .app-shell-layout .account-settings-button-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell-layout .settings-links-grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-shell-layout .settings-bottom-bar { flex-wrap: wrap; }
+  .app-shell-layout .settings-bottom-bar > * { min-width: 0; }
+
+  #modal-account-settings { align-items: center; padding: 24px; }
+  #modal-account-settings .account-settings-dialog {
+    width: min(860px, calc(100vw - 80px));
+    max-width: 860px;
+    max-height: min(88dvh, 760px);
+    padding: 24px 26px;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 24px;
+  }
+  #modal-account-settings .account-settings-dialog::before { display: none; }
+
+  #tab-servers.active {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100dvh;
+    padding: 28px;
+    background: var(--desktop-overlay);
+  }
+
+  #tab-servers .servers-view-container {
+    width: min(820px, 100%);
+    max-height: min(88dvh, 780px);
+    padding: 24px 28px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    background: var(--bg-surface);
+    box-shadow: var(--desktop-dialog-shadow);
+  }
+
+  #tab-servers .mobile-sheet-drag { display: none; }
+  #tab-servers .search-input-box { display: flex; }
+  #tab-servers .servers-top-bar { align-items: center; justify-content: space-between; gap: 10px; }
+}
+
+/* Desktop sign-in mirrors the Android single-column hierarchy: brand and
+   tagline on top, one centered form column below. The previous two-column
+   split let the mark and the card drift to opposite corners on wide monitors,
+   which is what made the sign-in screen look skewed. One predictable, centered
+   column is also what the mobile app shows. These rules are intentionally not
+   scoped to a media query so every window size uses the same composition. */
+#view-auth.auth-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(14px, 3vh, 36px) 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#view-auth .auth-hero-side {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 460px;
+  min-height: 148px;
+}
+
+#view-auth .auth-hero-content { width: 100%; padding: 0; text-align: center; }
+#view-auth .hero-shield-emblem { min-height: 116px; width: 136px; margin: 0 auto 8px; }
+#view-auth .hero-shield-emblem::after { width: 136px; height: 136px; }
+#view-auth .auth-brand-name { margin-bottom: 4px; font-size: 34px; }
+#view-auth .auth-slogan { font-size: 13px; }
+#view-auth .auth-card-side {
+  flex: 0 0 auto;
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  padding: 0;
+}
+#view-auth .auth-card {
+  width: 100%;
+  max-width: none;
+  padding: 8px 2px 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#view-auth .auth-card:hover { border-color: transparent; }
+
+@media (min-width: 1060px) {
+  :root { --desktop-sidebar-width: 232px; }
+
+  .app-shell-layout .app-tab-pages { padding: 28px clamp(28px, 4vw, 56px) 40px; }
+
+  /* Android keeps one centered power control above a bottom dock. The desktop
+     version keeps that single-column composition and only widens the dock. */
+  .app-shell-layout #tab-home.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4vh, 30px);
+    width: 100%;
+    min-height: 100%;
+    padding: clamp(12px, 2.4vh, 34px) clamp(4px, 1vw, 16px);
+  }
+
+  #tab-home > #home-state-no-plan:not(.hidden),
+  #tab-home > #home-state-connected:not(.hidden),
+  #tab-home > #home-state-disconnected:not(.hidden) {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  #tab-home .mobile-status-layout {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  #tab-home .mobile-power-space { flex: 0 0 auto; min-height: 0; padding: 6px 0 24px; }
+  #tab-home .pulse-power-ring { width: clamp(238px, 33vh, 318px); height: clamp(238px, 33vh, 318px); }
+  #tab-home .mobile-status-summary {
+    gap: 9px;
+    width: min(100%, 560px);
+    padding-bottom: 0;
+  }
+  #tab-home .status-title-text { font-size: 31px; letter-spacing: -.7px; }
+  #tab-home .connection-substatus { font-size: 14px; }
+  #tab-home .mobile-connection-timer { font-size: 14px; }
+  #tab-home .connection-error,
+  #tab-home .mobile-verification-notice { width: min(100%, 500px); max-width: 500px; }
+
+  #tab-home #home-shared-dock:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 0 0 8px;
+  }
+  #tab-home .mobile-server-card { min-height: 104px; padding: 18px 18px 18px 20px; border-radius: 22px; }
+  #tab-home .mobile-subscription-card { min-height: 104px; border-radius: 22px; }
+  #tab-home .mobile-server-copy strong { font-size: 17px; }
+
+  #tab-home .mobile-no-plan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, .88fr);
+    align-items: center;
+    gap: 16px clamp(40px, 7vw, 96px);
+    width: min(100%, 1080px);
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  #tab-home .mobile-no-plan-hero { grid-column: 1; grid-row: 1 / span 3; }
+  #tab-home .no-plan-trial-dock { grid-column: 2; grid-row: 1; }
+  #tab-home .no-plan-telegram-recovery,
+  #tab-home .mobile-pricing-link { grid-column: 2; }
+  #tab-home .mobile-pricing-link { margin-top: 0; }
+}
+
+@media (max-width: 960px) and (min-width: 760px) {
+  :root { --desktop-sidebar-width: 190px; }
+  .app-shell-layout .app-sidebar { padding-inline: 9px; }
+  .app-shell-layout .sidebar-tab { gap: 9px; padding-inline: 9px; font-size: 12px; }
+  .app-shell-layout .app-tab-pages { padding-inline: 20px; }
+  .app-shell-layout .settings-links-grid-2x2,
+  .app-shell-layout .account-settings-button-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell-layout .sidebar-tab { transition: none; }
+}
+
+/* Keep shared interface glyphs crisp and consistent across Linux displays. */
+.byme-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+.search-icon,
+.setting-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-icon .byme-icon { width: 18px; height: 18px; }
+.rec-icon-badge .byme-icon { width: 20px; height: 20px; }
+.device-icon-box { color: #9eb4d4; }
+.device-icon-box .byme-icon { width: 20px; height: 20px; }
+.settings-group-icon-circle .byme-icon,
+.setting-row-icon .byme-icon { width: 19px; height: 19px; }
+.tile-icon .byme-icon { width: 18px; height: 18px; }
+.pf-icon { display: inline-flex; align-items: center; justify-content: center; }
+.pf-icon .byme-icon { width: 20px; height: 20px; }
+.trial-promo-texts .gift-icon { display: inline-flex; align-items: center; }
+.trial-promo-texts .gift-icon .byme-icon { width: 24px; height: 24px; }
+.modal-icon-badge .byme-icon { width: 20px; height: 20px; }
+.advanced-gear-icon .byme-icon { width: 24px; height: 24px; }
+.radar-core .byme-icon { width: 16px; height: 16px; }
+.btn-tg-reopen > .byme-icon { display: inline-block; width: 18px; height: 18px; margin-right: 5px; vertical-align: middle; }
+
+/* The shell has its own brand row (sidebar on desktop, header bar on narrow
+   windows), so the titlebar shows no second logo. Toasts sit beside the home
+   dock on desktop instead of covering it. */
+.app-root:has(#view-app-shell:not(.hidden)) .window-title-left { visibility: hidden; }
+
+@media (min-width: 1060px) {
+  .toast-popup {
+    right: 28px;
+    bottom: 26px;
+    left: auto;
+    max-width: min(420px, 40vw);
+    text-align: left;
+    transform: translateY(14px);
+  }
+  .toast-popup.show { transform: translateY(0); }
+}
+
+/* Bottom navigation owns the last ~72px on narrow windows; snackbars must sit
+   above it instead of hiding the tab labels. */
+@media (max-width: 759px) {
+  .toast-popup { bottom: 92px; }
+}
+
+@media (min-width: 1060px) {
+  /* Pricing is a decision column, not a data table: keep each block readable
+     and centered instead of stretching the offer rows across the window. */
+  .app-shell-layout #tab-pricing.active > * {
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  #tab-home .no-plan-shield-circle {
+    width: clamp(180px, 26vh, 236px);
+    height: clamp(180px, 26vh, 236px);
+  }
+  #tab-home .no-plan-headline { font-size: 34px; }
+}
+
+/* Вопросы открываются круглым значком «?» — не текстовой плашкой. */
+.header-faq-btn {
+  display: grid;
+  place-items: center;
+}
+.header-faq-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* FAQ: один плотный список. Карточки на каждом пункте давали много пустого
+   места под коротким вопросом — вместо них один контейнер и тонкие разделители. */
+#modal-faq .modal-faq-window {
+  width: min(94vw, 560px);
+  max-width: 560px;
+  padding: 18px;
+}
+#modal-faq .faq-modal-head {
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+}
+#modal-faq .faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+#modal-faq .faq-accordion-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 160ms ease;
+}
+#modal-faq .faq-accordion-item + .faq-accordion-item {
+  border-top: 1px solid var(--border-subtle);
+}
+#modal-faq .faq-accordion-item.expanded {
+  background: var(--bg-card-selected);
+}
+#modal-faq .faq-item-toggle {
+  min-height: 50px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  line-height: 19px;
+}
+#modal-faq .faq-item-body-inner {
+  padding: 0 16px 12px;
+  font-size: 12.5px;
+  line-height: 19px;
+}

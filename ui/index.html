@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090f1d">
+  <meta name="theme-color" content="#030a1c">
   <title>ByMeVPN</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./mobile-parity.css">
+  <link rel="stylesheet" href="./desktop-layout.css">
 </head>
 <body>
   <div id="app" class="app-root">
 
-    <!-- Custom Linux Titlebar -->
+    <!-- Custom titlebar -->
     <header class="window-titlebar" data-tauri-drag-region>
       <div class="window-title-left" data-tauri-drag-region>
         <div class="titlebar-logo">
           <svg width="22" height="24" viewBox="0 0 92 104" fill="none">
             <defs>
               <linearGradient id="tbShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#468ff0"/>
-                <stop offset="0.55" stop-color="#53bfcf"/>
-                <stop offset="1" stop-color="#79d9bc"/>
+                <stop stop-color="#0077ff"/>
+                <stop offset="0.55" stop-color="#00d8ff"/>
+                <stop offset="1" stop-color="#42f59b"/>
               </linearGradient>
             </defs>
             <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#tbShieldGrad)" stroke-width="7" stroke-linejoin="round"/>
@@ -29,13 +31,13 @@
         <span class="titlebar-brand">ByMe<span class="neon-green">VPN</span></span>
       </div>
       <div class="window-controls">
-        <button id="btn-minimize" class="win-btn" aria-label="Свернуть">
+        <button id="btn-minimize" class="win-btn" aria-label="Свернуть" data-i18n-title="window_minimize">
           <svg width="11" height="1" viewBox="0 0 11 1"><rect width="11" height="1" fill="currentColor"/></svg>
         </button>
-        <button id="btn-maximize" class="win-btn" aria-label="Развернуть">
+        <button id="btn-maximize" class="win-btn" aria-label="Развернуть" data-i18n-title="window_maximize">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor"/></svg>
         </button>
-        <button id="btn-close" class="win-btn win-close" aria-label="Закрыть">
+        <button id="btn-close" class="win-btn win-close" aria-label="Свернуть в область уведомлений" data-i18n-title="window_hide_tray">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
         </button>
       </div>
@@ -47,18 +49,28 @@
       <!-- ============================================== -->
       <!-- AUTH VIEW (Screen 1 Login & Screen 2 Register) -->
       <!-- ============================================== -->
-      <section id="view-auth" class="view-panel auth-view">
+      <section id="view-auth" class="view-panel auth-view" data-auth-mode="login" aria-label="ByMeVPN">
+        <svg class="auth-icon-library" aria-hidden="true" width="0" height="0">
+          <symbol id="auth-mail-icon" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+          </symbol>
+          <symbol id="auth-lock-icon" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+          </symbol>
+          <symbol id="auth-eye-icon" viewBox="0 0 24 24">
+            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>
+          </symbol>
+        </svg>
         <div class="auth-hero-side">
-          <div class="auth-globe-bg"></div>
           <div class="auth-hero-content">
             <div class="hero-shield-emblem">
               <div class="shield-halo-glow"></div>
               <svg width="110" height="124" viewBox="0 0 92 104" fill="none" class="auth-shield-svg">
                 <defs>
                   <linearGradient id="authShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#468ff0"/>
-                    <stop offset="0.55" stop-color="#53bfcf"/>
-                    <stop offset="1" stop-color="#79d9bc"/>
+                    <stop stop-color="#0077ff"/>
+                    <stop offset="0.55" stop-color="#00d8ff"/>
+                    <stop offset="1" stop-color="#42f59b"/>
                   </linearGradient>
                   <filter id="authGlow" x="-20%" y="-20%" width="140%" height="140%">
                     <feGaussianBlur stdDeviation="4" result="blur" />
@@ -70,28 +82,21 @@
               </svg>
             </div>
             <h1 class="auth-brand-name">ByMe<span class="neon-green">VPN</span></h1>
-            <p class="auth-slogan" data-i18n="slogan">Скорость. Анонимность. Честность.</p>
-            <div class="auth-perks-row">
-              <span class="perk-pill">
-                <span class="perk-icon">⚡</span>
-                <span data-i18n="perk_fast">Быстрое подключение</span>
-              </span>
-              <span class="perk-pill">
-                <span class="perk-icon">⚙</span>
-                <span data-i18n="perk_easy">Простое управление</span>
-              </span>
-            </div>
+            <p class="auth-slogan auth-login-slogan" data-i18n="auth_login_slogan">VPN для ваших устройств</p>
+            <p class="auth-slogan auth-register-slogan" data-i18n="auth_register_slogan">Создайте защищенный аккаунт</p>
           </div>
         </div>
 
         <div class="auth-card-side">
           <!-- LOGIN FORM -->
-          <div id="auth-box-login" class="glass-card auth-card">
-            <h2 class="auth-title" data-i18n="login_title">Вход</h2>
-            <p class="auth-subtitle" data-i18n="login_subtitle">Войдите в свой аккаунт ByMeVPN</p>
-
+          <div id="auth-box-login" class="auth-card">
             <button type="button" id="btn-google-login" class="btn-google">
-              <span class="google-g-icon">G</span>
+              <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.37-.35-2.09s.13-1.43.35-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.93l3.66-2.84z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+              </svg>
               <span data-i18n="continue_google">Продолжить с Google</span>
               <span class="btn-arrow">›</span>
             </button>
@@ -100,16 +105,20 @@
               <span data-i18n="or_email">или по почте</span>
             </div>
 
-            <form id="form-login" class="auth-form-fields">
+            <form id="form-login" class="auth-form-fields" novalidate>
               <div class="input-field-box">
-                <span class="field-icon">✉</span>
-                <input type="email" id="login-email" data-i18n-placeholder="email_placeholder" placeholder="Адрес эл. почты" required autocomplete="email" />
+                <svg class="field-icon" aria-hidden="true"><use href="#auth-mail-icon"/></svg>
+                <input type="email" id="login-email" data-i18n-placeholder="email_placeholder" placeholder="Адрес эл. почты" required autocomplete="email" aria-describedby="login-email-error" />
               </div>
+              <p id="login-email-error" class="auth-field-error hidden" role="status"></p>
               <div class="input-field-box">
-                <span class="field-icon">🔒</span>
-                <input type="password" id="login-password" data-i18n-placeholder="password_placeholder" placeholder="Пароль" required autocomplete="current-password" />
-                <button type="button" class="btn-password-toggle" tabindex="-1">👁</button>
+                <svg class="field-icon" aria-hidden="true"><use href="#auth-lock-icon"/></svg>
+                <input type="password" id="login-password" data-i18n-placeholder="password_placeholder" placeholder="Пароль" required autocomplete="current-password" aria-describedby="login-password-error" />
+                <button type="button" class="btn-password-toggle" aria-label="Показать пароль" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#auth-eye-icon"/><path class="auth-eye-slash" d="m4 4 16 16"/></svg></button>
               </div>
+              <p id="login-password-error" class="auth-field-error hidden" role="status"></p>
+              <button type="button" id="btn-reset-password" class="neon-link auth-reset" data-i18n="reset_password">Забыли пароль?</button>
+              <p id="login-auth-error" class="auth-form-error hidden" role="alert"></p>
               <button type="submit" id="btn-submit-login" class="btn-primary auth-submit-btn">
                 <span data-i18n="sign_in">Войти</span>
                 <span class="btn-arrow">›</span>
@@ -124,23 +133,25 @@
                   </svg>
                 </div>
                 <div class="tg-text">
-                  <strong data-i18n="tg_prompt">Уже пользовались через Telegram-бота?</strong>
+                  <strong data-i18n="auth_telegram_title">Войти через Telegram</strong>
+                  <p data-i18n="auth_telegram_desc">Подтвердите вход в боте. Для восстановления подписки используйте прежний Telegram-аккаунт.</p>
                 </div>
               </div>
               <button type="button" id="btn-tg-login-modal" class="btn-telegram-inner">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
                   <path d="M21.5 3L2 10.5l7 2.5 2.5 7 3-3.5 5 4L21.5 3z" fill="currentColor"/>
                 </svg>
-                <span data-i18n="tg_login_btn">Войти через Telegram</span>
+                <span data-i18n="auth_telegram_continue">Продолжить через Telegram</span>
                 <span class="btn-arrow">›</span>
               </button>
 
 
             </div>
 
-            <button type="button" id="btn-retry-session" class="btn-secondary hidden" style="width:100%;margin-top:8px;">
-              Повторить проверку аккаунта
-            </button>
+            <div id="auth-session-recovery" class="auth-session-recovery hidden">
+              <p id="auth-session-message" class="auth-form-error" role="status"></p>
+              <button type="button" id="btn-retry-session" class="btn-secondary" data-i18n="auth_retry_session">Повторить проверку аккаунта</button>
+            </div>
             <div class="auth-switch-link">
               <span data-i18n="no_account">Нет аккаунта?</span>
               <a href="#" id="link-goto-register" class="neon-link" data-i18n="register_link">Зарегистрироваться ›</a>
@@ -148,68 +159,49 @@
           </div>
 
           <!-- REGISTER FORM -->
-          <div id="auth-box-register" class="glass-card auth-card hidden">
-            <h2 class="auth-title" data-i18n="register_title">Регистрация</h2>
-            <p class="auth-subtitle" data-i18n="register_subtitle">Создайте аккаунт ByMeVPN</p>
-
+          <div id="auth-box-register" class="auth-card hidden">
             <button type="button" id="btn-google-register" class="btn-google">
-              <span class="google-g-icon">G</span>
+              <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.37-.35-2.09s.13-1.43.35-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.93l3.66-2.84z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+              </svg>
               <span data-i18n="continue_google">Продолжить с Google</span>
-              <span class="btn-arrow">›</span>
             </button>
 
             <div class="auth-divider">
-              <span data-i18n="or_email">или по почте</span>
+              <span data-i18n="auth_register_divider">ИЛИ ПО ПОЧТЕ</span>
             </div>
 
-            <form id="form-register" class="auth-form-fields">
+            <form id="form-register" class="auth-form-fields" novalidate>
               <div class="input-field-box">
-                <span class="field-icon">👤</span>
-                <input type="text" id="register-name" data-i18n-placeholder="name_placeholder" placeholder="Имя пользователя" autocomplete="name" />
+                <svg class="field-icon" aria-hidden="true"><use href="#auth-mail-icon"/></svg>
+                <input type="email" id="register-email" data-i18n-placeholder="email_placeholder" placeholder="Адрес эл. почты" required autocomplete="email" aria-describedby="register-email-error" />
               </div>
+              <p id="register-email-error" class="auth-field-error hidden" role="status"></p>
               <div class="input-field-box">
-                <span class="field-icon">✉</span>
-                <input type="email" id="register-email" data-i18n-placeholder="email_placeholder" placeholder="Адрес эл. почты" required autocomplete="email" />
+                <svg class="field-icon" aria-hidden="true"><use href="#auth-lock-icon"/></svg>
+                <input type="password" id="register-password" data-i18n-placeholder="new_password_placeholder" placeholder="Пароль (от 6 символов)" required autocomplete="new-password" aria-describedby="register-password-error" />
+                <button type="button" class="btn-password-toggle" aria-label="Показать пароль" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#auth-eye-icon"/><path class="auth-eye-slash" d="m4 4 16 16"/></svg></button>
               </div>
+              <p id="register-password-error" class="auth-field-error hidden" role="status"></p>
               <div class="input-field-box">
-                <span class="field-icon">🔒</span>
-                <input type="password" id="register-password" data-i18n-placeholder="new_password_placeholder" placeholder="Придумайте пароль" required autocomplete="new-password" />
-                <button type="button" class="btn-password-toggle" tabindex="-1">👁</button>
+                <svg class="field-icon" aria-hidden="true"><use href="#auth-lock-icon"/></svg>
+                <input type="password" id="register-password-confirm" data-i18n-placeholder="repeat_password_placeholder" placeholder="Повторите пароль" required autocomplete="new-password" aria-describedby="register-password-confirm-error" />
               </div>
-              <div class="input-field-box">
-                <span class="field-icon">🔒</span>
-                <input type="password" id="register-password-confirm" data-i18n-placeholder="repeat_password_placeholder" placeholder="Повторите пароль" required autocomplete="new-password" />
-                <button type="button" class="btn-password-toggle" tabindex="-1">👁</button>
-              </div>
+              <p id="register-password-confirm-error" class="auth-field-error hidden" role="status"></p>
+              <p id="register-auth-error" class="auth-form-error hidden" role="alert"></p>
               <button type="submit" id="btn-submit-register" class="btn-primary auth-submit-btn">
                 <span data-i18n="create_account">Создать аккаунт</span>
-                <span class="btn-arrow">›</span>
               </button>
             </form>
 
-            <div class="telegram-banner-box">
-              <div class="tg-info-row">
-                <div class="tg-badge">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                    <path d="M21.5 3L2 10.5l7 2.5 2.5 7 3-3.5 5 4L21.5 3z" fill="#fff"/>
-                  </svg>
-                </div>
-                <div class="tg-text">
-                  <strong data-i18n="tg_prompt">Уже пользовались через Telegram-бота?</strong>
-                </div>
-              </div>
-              <button type="button" id="btn-tg-register-modal" class="btn-telegram-inner">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
-                  <path d="M21.5 3L2 10.5l7 2.5 2.5 7 3-3.5 5 4L21.5 3z" fill="currentColor"/>
-                </svg>
-                <span data-i18n="tg_login_btn">Войти через Telegram</span>
-                <span class="btn-arrow">›</span>
-              </button>
-            </div>
+            <button type="button" id="btn-tg-register-modal" class="neon-link auth-register-telegram" data-i18n="auth_telegram_continue">Продолжить через Telegram</button>
 
             <div class="auth-switch-link">
-              <span data-i18n="have_account">Есть аккаунт?</span>
-              <a href="#" id="link-goto-login" class="neon-link" data-i18n="login_link">Войти ›</a>
+              <span data-i18n="auth_already_registered">Уже есть аккаунт?</span>
+              <a href="#" id="link-goto-login" class="neon-link" data-i18n="sign_in">Войти</a>
             </div>
           </div>
         </div>
@@ -221,15 +213,15 @@
       <div id="view-app-shell" class="view-panel app-shell-layout hidden">
         
         <!-- Left Navigation Sidebar -->
-        <aside class="app-sidebar">
+        <aside id="app-sidebar" class="app-sidebar">
           <div class="sidebar-brand">
             <div class="sidebar-logo">
               <svg width="26" height="29" viewBox="0 0 92 104" fill="none">
                 <defs>
                   <linearGradient id="sbShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#468ff0"/>
-                    <stop offset="0.55" stop-color="#53bfcf"/>
-                    <stop offset="1" stop-color="#79d9bc"/>
+                    <stop stop-color="#0077ff"/>
+                    <stop offset="0.55" stop-color="#00d8ff"/>
+                    <stop offset="1" stop-color="#42f59b"/>
                   </linearGradient>
                 </defs>
                 <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#sbShieldGrad)" stroke-width="7" stroke-linejoin="round"/>
@@ -239,18 +231,18 @@
             <span class="sidebar-brand-text">ByMe<span class="neon-green">VPN</span></span>
           </div>
 
-          <nav class="sidebar-nav">
-            <button type="button" class="sidebar-tab active" data-tab="tab-home">
-              <span class="tab-icon">⏻</span>
-              <span class="tab-label" data-i18n="nav_connection">Подключение</span>
-            </button>
-            <button type="button" class="sidebar-tab" data-tab="tab-account">
-              <span class="tab-icon">👤</span>
-              <span class="tab-label" data-i18n="nav_account">Аккаунт</span>
+          <nav class="sidebar-nav" aria-label="ByMeVPN">
+            <button type="button" class="sidebar-tab active" data-tab="tab-home" aria-current="page">
+              <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M7 6.8a9 9 0 1 0 10 0"/></svg></span>
+              <span class="tab-label" data-i18n="nav_connection">Главная</span>
             </button>
             <button type="button" class="sidebar-tab" data-tab="tab-settings">
-              <span class="tab-icon">⚙</span>
+              <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4l.8 2.3 2.2.9 2.2-1 2.8 2.8-1 2.2.9 2.2L24 12l-2.1.7-.9 2.2 1 2.2-2.8 2.8-2.2-1-2.2.9L14 22h-4l-.8-2.2-2.2-.9-2.2 1L2 17.1l1-2.2-.9-2.2L0 12l2.1-.7.9-2.2-1-2.2L4.8 4l2.2 1 2.2-.9L10 2Z" transform="translate(1 1) scale(.91)"/><circle cx="12" cy="12" r="3"/></svg></span>
               <span class="tab-label" data-i18n="nav_settings">Настройки</span>
+            </button>
+            <button type="button" class="sidebar-tab" data-tab="tab-account">
+              <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span>
+              <span class="tab-label" data-i18n="nav_account">Аккаунт</span>
             </button>
           </nav>
         </aside>
@@ -261,14 +253,20 @@
           <!-- Top Navigation Header -->
           <div class="app-top-header">
             <div class="header-left">
-              <h1 id="page-title" class="page-title">Подключение</h1>
+              <div id="mobile-header-brand" class="mobile-header-brand"><span class="mobile-header-shield" aria-hidden="true"></span><span>ByMe<strong>VPN</strong></span></div>
+              <button type="button" id="btn-page-back" class="android-topbar-back hidden" aria-label="Назад" data-i18n-title="back" title="Назад">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <h1 id="page-title" class="page-title hidden">Главная</h1>
               <span id="vpn-active-pill" class="badge-active-pill hidden">
                 <span class="dot-green">●</span>
-                <span data-i18n="protection_active">Защита активна</span>
+                <span data-i18n="protection_active">VPN подключён</span>
               </span>
             </div>
             <div class="header-right-actions">
-              <button type="button" id="btn-top-help" class="header-circle-btn" title="Помощь">?</button>
+              <button type="button" id="btn-top-help" class="header-circle-btn header-faq-btn" title="Частые вопросы" data-i18n-title="faq_title" aria-label="Частые вопросы">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 9.2a2.5 2.5 0 1 1 4.2 1.9c-1 .8-1.8 1.3-1.8 2.6"/><path d="M12 17.2h.01"/></svg>
+              </button>
               
             </div>
           </div>
@@ -276,417 +274,290 @@
           <!-- Tab Contents Container -->
           <div class="app-tab-pages">
 
-            <!-- TAB 1: HOME (Screen 3: No Plan / Screen 4: Disconnected / Screen 5: Connected) -->
-            <div id="tab-home" class="tab-content active">
-
-              <!-- STATE 0: NO PLAN (Mockup 03_home_no_plan) -->
+            <!-- Home follows Android HomeScreen.kt: no plan / off / on, one shared bottom dock. -->
+            <div id="tab-home" class="tab-content active mobile-home">
               <div id="home-state-no-plan" class="home-state-box hidden">
-                <div class="glass-card hero-no-plan-card">
-                  <div class="no-plan-halo-center">
-                    <div class="no-plan-halo-ring"></div>
-                    <div class="no-plan-shield-circle">
-                      <svg width="86" height="96" viewBox="0 0 92 104" fill="none">
-                        <defs>
-                          <linearGradient id="npShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#468ff0"/>
-                            <stop offset="0.55" stop-color="#53bfcf"/>
-                            <stop offset="1" stop-color="#79d9bc"/>
-                          </linearGradient>
-                        </defs>
-                        <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#npShieldGrad)" stroke-width="6" stroke-linejoin="round"/>
-                        <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#npShieldGrad)"/>
-                      </svg>
-                    </div>
+                <div class="mobile-no-plan">
+                  <div class="mobile-no-plan-hero">
+                    <div class="no-plan-shield-circle" aria-hidden="true"></div>
+                    <h2 class="no-plan-headline" data-i18n="no_plan_title_line1">VPN для ваших устройств</h2>
+                    <p class="no-plan-desc" data-i18n="no_plan_desc">Подключайтесь, когда вам нужен VPN.</p>
                   </div>
-
-                  <span class="no-plan-brand-pill">BYMEVPN</span>
-                  <h2 class="no-plan-headline">Свободный интернет.<br/>Одно касание.</h2>
-                  <p class="no-plan-desc">Подключайтесь к привычным сервисам с ByMeVPN — без сложных настроек.</p>
-
-                  <div class="no-plan-perks-row">
-                    <div class="perk-pill">
-                      <span class="perk-icon">⚡</span>
-                      <span>Защищённое соединение</span>
-                    </div>
-                    <div class="perk-pill">
-                      <span class="perk-icon">🛡️</span>
-                      <span>VLESS Reality</span>
-                    </div>
-                    <div class="perk-pill">
-                      <span class="perk-icon">🚫</span>
-                      <span>Без рекламы</span>
-                    </div>
-                  </div>
-
                   <div class="no-plan-trial-dock">
-                    <div class="dock-badge-gift">🎁 3 ДНЯ БЕСПЛАТНО</div>
-                    <h3>Попробуйте сервис перед покупкой</h3>
-                    <p>Пробный доступ на 3 дня ко всем серверам без ограничений скорости. Без привязки карты.</p>
-                    <button type="button" id="btn-no-plan-trial" class="btn-primary btn-glow btn-wide">
-                      <span>Попробовать бесплатно</span>
-                      <span class="btn-arrow">›</span>
+                    <h3 id="no-plan-trial-heading" data-i18n="no_plan_trial_heading">3 дня бесплатно</h3>
+                    <p id="no-plan-trial-desc" data-i18n="no_plan_trial_desc">Попробуйте сервис перед покупкой.</p>
+                    <button type="button" id="btn-no-plan-trial" class="btn-primary mobile-primary-cta">
+                      <span data-i18n="no_plan_trial_button">Активировать бесплатно</span>
+                      <svg class="mobile-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
-                    <button type="button" id="btn-no-plan-pricing" class="btn-link-pricing">
-                      <span>Посмотреть все тарифы</span>
-                      <span>›</span>
-                    </button>
+                    <p id="no-plan-trial-error" class="no-plan-trial-error hidden" role="status" aria-live="polite"></p>
                   </div>
+                  <button type="button" id="btn-no-plan-telegram" class="no-plan-telegram-recovery hidden" data-i18n="no_plan_telegram_restore">
+                    Подписка оформлена в Telegram? Войти через Telegram
+                  </button>
+                  <button type="button" id="btn-no-plan-pricing" class="mobile-pricing-link">
+                    <span data-i18n="no_plan_pricing_button">Посмотреть все тарифы</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- STATE A: CONNECTED (Screen 5) -->
               <div id="home-state-connected" class="home-state-box hidden">
-                <div class="glass-card hero-connection-card">
-                  <div class="hero-card-globe-art"></div>
-                  <div class="connection-hero-inner">
-                    <div id="vpn-power-ring" role="button" tabindex="0" aria-label="Переключить VPN" aria-busy="false" class="pulse-power-ring ring-connected">
-                      <div class="outer-glow-pulsar"></div>
-                      <div class="inner-shield-circle">
-                        <svg width="78" height="88" viewBox="0 0 92 104" fill="none">
-                          <defs>
-                            <linearGradient id="connShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                              <stop stop-color="#468ff0"/>
-                              <stop offset="0.55" stop-color="#53bfcf"/>
-                              <stop offset="1" stop-color="#79d9bc"/>
-                            </linearGradient>
-                          </defs>
-                          <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#connShieldGrad)" stroke-width="6" stroke-linejoin="round"/>
-                          <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#connShieldGrad)"/>
-                        </svg>
-                      </div>
-                    </div>
-
+                <div class="mobile-status-layout">
+                  <div class="mobile-power-space">
+                    <button type="button" id="vpn-power-ring" class="pulse-power-ring ring-connected"
+                         aria-label="Выключить VPN" data-i18n-title="vpn_toggle_label" aria-pressed="true" aria-busy="false">
+                      <div class="inner-shield-circle" aria-hidden="true"><img class="vpn-shield-image" src="./assets/byme-connect-shield.png" alt="" draggable="false"><svg class="vpn-shield-mark" width="175" height="198" viewBox="0 0 92 104" fill="none">
+            <defs>
+              <linearGradient id="vpnPowerActiveGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0077ff"/>
+                <stop offset="0.55" stop-color="#00d8ff"/>
+                <stop offset="1" stop-color="#42f59b"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#vpnPowerActiveGrad)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#vpnPowerActiveGrad)"/>
+          </svg></div>
+                    </button>
+                  </div>
+                  <div class="mobile-status-summary">
                     <div class="connection-status-headline">
-                      <span class="status-check-icon">✓</span>
-                      <h2 class="status-title-text" data-i18n="vpn_connected">VPN подключён</h2>
+                      <span class="status-check-icon" aria-hidden="true">✓</span>
+                      <h2 class="status-title-text" data-i18n="vpn_connected">VPN запущен</h2>
                     </div>
-                    <div class="connection-substatus">
-                      <span data-i18n="conn_secured">Соединение защищено</span>
-                      <span class="substatus-sep">•</span>
-                      <span id="vpn-live-timer" class="neon-green">00:00:00</span>
-                    </div>
-
-                    <div id="btn-active-location-pill" class="location-chip-pill">
-                      <span id="conn-flag-chip" class="chip-flag">🌐</span>
-                      <span id="conn-location-name">Автоматически</span>
-                    </div>
-
-                    <div class="metrics-triad-row">
-                      <div class="metric-triad-col">
-                        <div class="metric-col-icon icon-down">↓</div>
-                        <div class="metric-col-data">
-                          <span class="metric-lbl" data-i18n="download">Скачивание</span>
-                          <strong id="metric-download" class="metric-val">—</strong>
-                        </div>
-                      </div>
-                      <div class="metric-col-divider"></div>
-                      <div class="metric-triad-col">
-                        <div class="metric-col-icon icon-up">↑</div>
-                        <div class="metric-col-data">
-                          <span class="metric-lbl" data-i18n="upload">Отправка</span>
-                          <strong id="metric-upload" class="metric-val">—</strong>
-                        </div>
-                      </div>
-                      <div class="metric-col-divider"></div>
-                      <div class="metric-triad-col">
-                        <div class="metric-col-icon icon-ping">⚡</div>
-                        <div class="metric-col-data">
-                          <span class="metric-lbl" data-i18n="latency">Задержка</span>
-                          <strong id="metric-ping" class="metric-val">—</strong>
-                        </div>
-                      </div>
+                    <p class="connection-substatus">
+                      <span data-i18n="conn_secured">Соединение установлено</span>
+                    </p>
+                    <span id="vpn-live-timer" class="mobile-connection-timer">00:00:00</span>
+                    <div id="home-verification-notice" class="mobile-verification-notice hidden" role="status">
+                      <p data-i18n="vpn_unverified_help">VPN подключён, но сайты не открываются. Попробуйте другую страну или проверьте соединение.</p>
+                      <button type="button" id="btn-vpn-health-check" class="mobile-health-button"
+                              data-i18n="vpn_health_action">Диагностика соединения</button>
                     </div>
                   </div>
-                </div>
-
-                <!-- Lower Row Cards -->
-                <div class="home-cards-duo">
-                  <!-- Server Card -->
-                  <div class="glass-card sub-card-item">
-                    <div class="card-item-header">
-                      <span class="card-item-icon">🌐</span>
-                      <strong data-i18n="card_server">Сервер</strong>
-                    </div>
-                    <div class="card-interactive-row" id="row-server-info">
-                      <div class="card-row-left">
-                        <span id="home-server-flag" class="chip-flag">🇩🇪</span>
-                        <div class="card-row-texts">
-                          <strong id="home-server-country">Германия</strong>
-                          <span id="home-server-city">Франкфурт</span>
-                        </div>
-                      </div>
-                      <span class="card-row-arrow">›</span>
-                    </div>
-                    <div class="card-divider-line"></div>
-                    <div class="card-interactive-row" id="btn-open-server-picker">
-                      <div class="card-row-left">
-                        <span class="icon-swap">⇄</span>
-                        <strong data-i18n="change_server">Сменить сервер</strong>
-                      </div>
-                      <span class="card-row-arrow">›</span>
-                    </div>
-                  </div>
-
-                  <!-- Subscription Card -->
-                  <div class="glass-card sub-card-item">
-                    <div class="card-item-header">
-                      <span class="card-item-icon">👑</span>
-                      <strong data-i18n="card_sub">Подписка</strong>
-                    </div>
-                    <div class="card-interactive-row" id="row-sub-info">
-                      <div class="card-row-left">
-                        <div class="card-row-texts">
-                          <strong id="home-sub-title">—</strong>
-                          <span id="home-sub-expiry">Проверяем подписку…</span>
-                        </div>
-                      </div>
-                      <span id="home-sub-badge" class="badge-active-mini" data-i18n="active">Активна</span>
-                    </div>
-                    <div class="card-divider-line"></div>
-                    <div class="card-interactive-row" id="btn-open-manage-pricing">
-                      <div class="card-row-left">
-                        <span class="icon-gear">⚙</span>
-                        <strong data-i18n="manage_sub">Управлять</strong>
-                      </div>
-                      <span class="card-row-arrow">›</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Bottom Strip -->
-                <div class="glass-card bypass-strip" id="btn-toggle-bypass-quick">
-                  <div class="bypass-left">
-                    <span class="bypass-antenna-icon">📡</span>
-                    <span data-i18n="ru_bypass_label">Российские сервисы работают напрямую</span>
-                  </div>
-                  <span class="card-row-arrow">›</span>
                 </div>
               </div>
 
-              <!-- STATE B: DISCONNECTED / NO SUBSCRIPTION (Screen 3) -->
               <div id="home-state-disconnected" class="home-state-box">
-                <div class="glass-card hero-connection-card">
-                  <div class="hero-card-globe-art"></div>
-                  <div class="connection-hero-inner">
-                    <div id="vpn-power-ring-off" role="button" tabindex="0" aria-label="Переключить VPN" aria-busy="false" class="pulse-power-ring ring-off">
-                      <div class="inner-shield-circle">
-                        <svg width="78" height="88" viewBox="0 0 92 104" fill="none">
-                          <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="#4a6572" stroke-width="5" stroke-linejoin="round"/>
-                          <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="#3a515c"/>
-                        </svg>
-                      </div>
-                    </div>
-
+                <div class="mobile-status-layout">
+                  <div class="mobile-power-space">
+                    <button type="button" id="vpn-power-ring-off" class="pulse-power-ring ring-off"
+                         aria-label="Включить VPN" data-i18n-title="vpn_toggle_label" aria-pressed="false" aria-busy="false">
+                      <div class="inner-shield-circle" aria-hidden="true"><img class="vpn-shield-image" src="./assets/byme-connect-shield.png" alt="" draggable="false"><svg class="vpn-shield-mark" width="175" height="198" viewBox="0 0 92 104" fill="none">
+            <defs>
+              <linearGradient id="vpnPowerInactiveGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0077ff"/>
+                <stop offset="0.55" stop-color="#00d8ff"/>
+                <stop offset="1" stop-color="#42f59b"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#vpnPowerInactiveGrad)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#vpnPowerInactiveGrad)"/>
+          </svg></div>
+                    </button>
+                  </div>
+                  <div class="mobile-status-summary">
                     <h2 class="status-title-text" data-i18n="vpn_off">VPN выключен</h2>
                     <p id="home-off-desc" class="connection-substatus" data-i18n="vpn_off_desc">Нажмите, чтобы подключиться</p>
-                    
-                    <button type="button" id="btn-toggle-vpn" class="btn-primary vpn-big-cta">
+                    <p id="home-connection-error" class="connection-error hidden" role="alert" aria-live="polite"></p>
+                    <button type="button" id="btn-toggle-vpn" class="btn-primary mobile-retry-cta hidden">
                       <span id="vpn-btn-text" data-i18n="connect">Подключиться</span>
-                      <span class="btn-arrow">›</span>
                     </button>
                   </div>
                 </div>
+              </div>
 
-                <!-- Free Trial Promo Box -->
-                <div class="glass-card promo-trial-box">
-                  <div class="promo-trial-content">
-                    <span class="dock-badge-gift">🎁 3 ДНЯ БЕСПЛАТНО</span>
-                    <h3 class="promo-trial-title">
-                      <span>Попробуйте ByMeVPN бесплатно</span>
-                    </h3>
-                    <p class="promo-trial-desc">
-                      3 дня полного доступа ко всем серверам без ограничений скорости. Без привязки карты.
-                    </p>
-                    <div class="promo-buttons-row">
-                      <button type="button" id="btn-home-activate-trial" class="btn-primary btn-glow">
-                        <span>Активировать 3 дня бесплатно</span>
-                        <span class="btn-arrow">›</span>
-                      </button>
-                      <button type="button" id="btn-home-all-tariffs" class="btn-secondary">
-                        <span data-i18n="view_all_plans">Посмотреть все тарифы ›</span>
-                      </button>
+              <div id="home-shared-dock" class="mobile-home-dock hidden">
+                <button type="button" id="home-error-support" class="mobile-error-support hidden">
+                  <span class="mobile-error-support-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1 .8-1.8 1.2-1.8 2.5M12 17h.01"/></svg>
+                  </span>
+                  <span class="mobile-error-support-copy">
+                    <strong data-i18n="error_support_title">Не получается подключиться?</strong>
+                    <span data-i18n="error_support_desc">Напишите нам — поможем разобраться</span>
+                  </span>
+                  <span class="mobile-card-chevron mobile-error-support-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="mobile-server-card">
+                  <div id="row-server-info" class="mobile-location-content" role="button" tabindex="0">
+                    <span id="home-server-card-title" class="mobile-location-title" data-i18n="home_location_title">МЕСТОПОЛОЖЕНИЕ</span>
+                    <div class="mobile-location-row">
+                      <span id="home-server-flag" class="chip-flag" aria-hidden="true">🌐</span>
+                      <span class="mobile-server-copy">
+                        <strong id="home-server-country">Автоматически</strong>
+                        <span id="home-server-city"></span>
+                        <span id="home-server-status" class="mobile-server-status hidden">
+                          <span id="home-server-protocol" class="mobile-server-protocol"></span>
+                          <span id="home-server-transport" class="mobile-server-transport hidden"></span>
+                          <span id="home-server-ping" class="mobile-server-ping hidden"></span>
+                          <span id="home-server-connected" class="mobile-server-connected hidden" data-i18n="home_server_connected">Подключено</span>
+                        </span>
+                      </span>
                     </div>
                   </div>
+                  <div id="btn-open-server-picker" class="mobile-card-chevron" role="button" tabindex="0"
+                       data-i18n-title="change_server" aria-label="Сменить сервер">›</div>
                 </div>
+                <div id="btn-open-manage-pricing" class="mobile-subscription-card" role="button" tabindex="0">
+                  <span class="mobile-subscription-clock" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <span class="mobile-subscription-copy">
+                    <strong id="home-sub-title">—</strong>
+                    <span id="home-sub-expiry">Проверяем подписку…</span>
+                  </span>
+                  <span class="mobile-subscription-arrow" aria-hidden="true">›</span>
+                  <span id="home-sub-badge" class="badge-active-mini hidden" aria-hidden="true">Активна</span>
+                </div>
+                <!-- Legacy interaction anchors remain for existing native event bindings,
+                     but these redundant desktop controls are absent in Android's home. -->
+                <div id="btn-active-location-pill" class="hidden" role="button" tabindex="0"></div>
+                <div id="btn-toggle-bypass-quick" class="hidden" role="button" tabindex="0" data-i18n-title="routing_settings_tooltip">
+                  <span data-i18n="ru_bypass_label">Российские сайты напрямую</span>
+                </div>
+                <span id="conn-flag-chip" class="hidden"></span>
+                <span id="conn-location-name" class="hidden"></span>
+                <span id="metric-download" class="hidden"></span>
+                <span id="metric-upload" class="hidden"></span>
+                <span id="metric-ping" class="hidden"></span>
               </div>
-
             </div>
 
-            <!-- TAB 2: PRICING & PAYMENT (Screen 4) -->
-            <div id="tab-pricing" class="tab-content">
-              <!-- Top Banner -->
-              <div class="glass-card promo-trial-banner">
-                <div class="banner-texts">
-                  <span class="dock-badge-gift">🎁 БЕЗ ПРИВЯЗКИ КАРТЫ</span>
-                  <h2 class="banner-headline">
-                    <span>Попробуйте 3 дня бесплатно</span>
-                  </h2>
-                  <p class="banner-sub">Полный доступ ко всем локациям для новых пользователей</p>
-                  <p class="banner-sub-note">Все серверы сразу • Отмена не требуется • Без скрытых списаний</p>
-                  <button type="button" id="btn-pricing-activate-trial" class="btn-primary btn-glow banner-cta-btn">
-                    <span>Активировать 3 дня бесплатно</span>
-                    <span class="btn-arrow">›</span>
-                  </button>
+            <!-- TrialScreen.kt: account eligibility is refreshed before activation. -->
+            <div id="tab-trial" class="tab-content mobile-trial">
+              <div class="mobile-trial-content">
+                <h2 id="trial-page-heading" data-i18n="trial_page_heading">Пробный период</h2>
+                <p data-i18n="trial_page_description">Доступность пробного периода зависит от аккаунта.</p>
+                <p id="trial-page-used-note" class="hidden" role="status" aria-live="polite" data-i18n="trial_page_used_note">Пробный период уже использован.</p>
+                <div class="mobile-trial-actions">
+                  <button type="button" id="btn-trial-activate" class="btn-primary" data-i18n="trial_page_activate">Активировать бесплатно</button>
+                  <button type="button" id="btn-trial-plans" class="btn-primary" data-i18n="trial_page_plans">Посмотреть тарифы</button>
                 </div>
-                <div class="banner-art-right">
-                  <svg width="100" height="110" viewBox="0 0 92 104" fill="none">
-                    <defs>
-                      <linearGradient id="banShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#468ff0"/>
-                        <stop offset="0.55" stop-color="#53bfcf"/>
-                        <stop offset="1" stop-color="#79d9bc"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#banShieldGrad)" stroke-width="6" stroke-linejoin="round"/>
-                    <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#banShieldGrad)"/>
-                  </svg>
+              </div>
+            </div>
+
+            <!-- PricingScreen.kt: Android chooser, one 51dp device switch and vertical 95dp offers. -->
+            <div id="tab-pricing" class="tab-content mobile-pricing">
+              <div class="mobile-pricing-topbar">
+                <button id="btn-pricing-back" type="button" class="mobile-pricing-back" aria-label="Назад" data-i18n-title="back">‹</button>
+                <div>
+                  <h2 data-i18n="pricing_choose_plan">Выберите тариф</h2>
+                  <p data-i18n="pricing_one_plan">Одна подписка для всех ваших устройств</p>
                 </div>
               </div>
 
-              <!-- Device Selection Tabs -->
               <div class="pricing-devices-section">
-                <span class="section-micro-label" data-i18n="select_device_count">Выберите количество устройств</span>
+                <span class="section-micro-label" data-i18n="pricing_devices_kicker">СКОЛЬКО УСТРОЙСТВ?</span>
                 <div class="device-segmented-control">
-                  <button type="button" class="dev-seg-btn active" data-devices="2">
-                    <span class="dev-icon">💻</span>
-                    <span data-i18n="devices_2">2 устройства</span>
-                  </button>
-                  <button type="button" class="dev-seg-btn" data-devices="5">
-                    <span class="dev-icon">💻📱</span>
-                    <span data-i18n="devices_5">5 устройств</span>
-                  </button>
-                  <button type="button" class="dev-seg-btn" data-devices="10">
-                    <span class="dev-icon">💻📱📺</span>
-                    <span data-i18n="devices_10">10 устройств</span>
-                  </button>
+                  <button type="button" class="dev-seg-btn active" data-devices="2" data-i18n="devices_2" aria-pressed="true">2 устройства</button>
+                  <button type="button" class="dev-seg-btn" data-devices="5" data-i18n="devices_5" aria-pressed="false">5 устройств</button>
+                  <button type="button" class="dev-seg-btn" data-devices="10" data-i18n="devices_10" aria-pressed="false">10 устройств</button>
                 </div>
               </div>
+              <div id="pricing-catalog-status" class="mobile-pricing-catalog-status hidden" role="status" aria-live="polite">
+                <p id="pricing-catalog-message"></p>
+                <button type="button" id="btn-pricing-retry" class="hidden" data-i18n="pricing_retry">Повторить загрузку</button>
+              </div>
 
-              <!-- 4 Tariff Cards Grid -->
+              <h3 class="mobile-pricing-kicker" data-i18n="pricing_term_kicker">СРОК ПОДПИСКИ</h3>
               <div class="pricing-cards-grid">
-                <div class="glass-card tariff-card" data-plan="month">
-                  <span class="tariff-period-name" data-i18n="plan_1m">1 месяц</span>
-                  <div class="tariff-price-block">
-                    <strong class="tariff-price-number" id="price-month">—</strong>
+                <div class="tariff-card selected" data-plan="month" role="button" tabindex="0" aria-pressed="true">
+                  <span class="best-badge-crown hidden" data-i18n="best_price">ЛУЧШАЯ ЦЕНА</span>
+                  <div class="mobile-tariff-info">
+                    <span class="tariff-period-name" data-i18n="plan_1m">1 месяц</span>
                     <span class="tariff-period-note" id="days-month">30 дней</span>
                   </div>
+                  <div class="tariff-price-block">
+                    <strong class="tariff-price-number" id="price-month">—</strong>
+                    <span class="mobile-tariff-radio" aria-hidden="true"></span>
+                  </div>
                 </div>
-
-                <div class="glass-card tariff-card" data-plan="quarter">
-                  <div class="tariff-head-line">
+                <div class="tariff-card" data-plan="quarter" role="button" tabindex="0" aria-pressed="false">
+                  <span class="best-badge-crown hidden" data-i18n="best_price">ЛУЧШАЯ ЦЕНА</span>
+                  <div class="mobile-tariff-info">
                     <span class="tariff-period-name" data-i18n="plan_3m">3 месяца</span>
-                    <span class="gift-badge" data-i18n="plus_1_gift">+ 1 в подарок</span>
+                    <span class="tariff-period-note" id="rate-quarter">—</span>
                   </div>
                   <div class="tariff-price-block">
                     <strong class="tariff-price-number" id="price-quarter">—</strong>
-                    <span class="tariff-period-note" id="rate-quarter">—</span>
+                    <span class="mobile-tariff-radio" aria-hidden="true"></span>
                   </div>
                 </div>
-
-                <div class="glass-card tariff-card" data-plan="half_year">
-                  <div class="tariff-head-line">
+                <div class="tariff-card" data-plan="half_year" role="button" tabindex="0" aria-pressed="false">
+                  <span class="best-badge-crown hidden" data-i18n="best_price">ЛУЧШАЯ ЦЕНА</span>
+                  <div class="mobile-tariff-info">
                     <span class="tariff-period-name" data-i18n="plan_6m">6 месяцев</span>
-                    <span class="gift-badge" data-i18n="plus_2_gift">+ 2 в подарок</span>
+                    <span class="tariff-period-note" id="rate-half_year">—</span>
                   </div>
                   <div class="tariff-price-block">
                     <strong class="tariff-price-number" id="price-half_year">—</strong>
-                    <span class="tariff-period-note" id="rate-half_year">—</span>
+                    <span class="mobile-tariff-radio" aria-hidden="true"></span>
                   </div>
                 </div>
-
-                <!-- Best Value Card (Selected by default) -->
-                <div class="glass-card tariff-card selected best-value" data-plan="year">
-                  <div class="best-badge-crown">
-                    <span class="crown-icon">👑</span>
-                    <span data-i18n="best_price">Лучшая цена</span>
-                  </div>
-                  <div class="tariff-head-line">
+                <div class="tariff-card" data-plan="year" role="button" tabindex="0" aria-pressed="false">
+                  <span class="best-badge-crown hidden" data-i18n="best_price">ЛУЧШАЯ ЦЕНА</span>
+                  <div class="mobile-tariff-info">
                     <span class="tariff-period-name" data-i18n="plan_12m">12 месяцев</span>
-                    <span class="gift-badge" data-i18n="plus_3_gift">+ 3 в подарок</span>
+                    <span class="tariff-period-note" id="rate-year">—</span>
                   </div>
                   <div class="tariff-price-block">
                     <strong class="tariff-price-number" id="price-year">—</strong>
-                    <span class="tariff-period-note" id="rate-year">—</span>
+                    <span class="mobile-tariff-radio" aria-hidden="true"></span>
                   </div>
                 </div>
               </div>
 
-              <!-- Features highlights list matching Android Paywall & Pricing -->
-              <div class="pricing-perks-summary">
-                <div class="pricing-perk-item">
-                  <span class="perk-bullet">⚡</span>
-                  <div>
-                    <strong>Скорость зависит от сервера и сети</strong>
-                    <span>YouTube 4K, Reels, игры и скачивание без задержек</span>
-                  </div>
-                </div>
-                <div class="pricing-perk-item">
-                  <span class="perk-bullet">🛡️</span>
-                  <div>
-                    <strong>VLESS Reality & Hysteria 2</strong>
-                    <span>Полная маскировка трафика от блокировок</span>
-                  </div>
-                </div>
-                <div class="pricing-perk-item">
-                  <span class="perk-bullet">🚫</span>
-                  <div>
-                    <strong>Блокировка рекламы</strong>
-                    <span>AdGuard DNS защищает от баннеров и трекеров</span>
-                  </div>
-                </div>
-                <div class="pricing-perk-item">
-                  <span class="perk-bullet">📱</span>
-                  <div>
-                    <strong>До 10 устройств на аккаунт</strong>
-                    <span>Телефон, ПК, планшет, Smart TV</span>
-                  </div>
-                </div>
+              <h3 class="mobile-pricing-kicker mobile-pricing-payment-kicker" data-i18n="pricing_payment_kicker">СПОСОБ ОПЛАТЫ</h3>
+              <div class="mobile-pricing-payment-method" data-i18n="pricing_payment_method">Карта или СБП через ЮKassa</div>
+              <div class="mobile-pricing-summary">
+                <span id="pricing-selected-plan-title" data-i18n="pricing_total">Итого</span>
+                <strong id="pricing-selected-plan-price">—</strong>
               </div>
+              <p id="pricing-selected-plan-note" class="mobile-pricing-summary-note">—</p>
 
-              <!-- Pay Buttons Stack -->
               <div class="pricing-pay-actions">
-                <button type="button" id="btn-pay-yookassa" class="btn-primary btn-pay-large">
-                  <span data-i18n="pay_via_yookassa">Оплатить через ЮKassa</span>
-                  <span class="btn-arrow">›</span>
-                </button>
-                <button type="button" id="btn-pay-telegram-bot" class="btn-secondary btn-pay-tg-bot" style="width: 100%; margin-top: 10px; height: 50px;">
-                  <span class="tg-paperplane-icon">✈</span>
-                  <span>Оплатить через Telegram-бота</span>
-                  <span class="btn-arrow">›</span>
-                </button>
+                <button type="button" id="btn-pay-yookassa" class="btn-primary btn-pay-large" data-i18n="pricing_pay_action">Оплатить</button>
+                <button type="button" id="btn-pay-telegram-bot" class="hidden" data-i18n="pay_telegram_bot">Оплатить через Telegram-бота</button>
               </div>
-
-              <!-- Payment Footnote -->
+              <p class="mobile-pricing-secure" data-i18n="pricing_secure">Безопасная оплата через ЮKassa</p>
               <div class="payment-footnotes">
-                <div class="payment-methods-row">
-                  <span class="sbp-icon-stars">❖</span>
-                  <span data-i18n="payment_methods_text">СБП, карты, SberPay, T-Pay</span>
-                </div>
-                <p data-i18n="auto_renew_note">Проверьте условия продления и списаний перед оплатой. Управление автопродлением доступно через поддержку.</p>
                 <p class="terms-agreement"><span data-i18n="terms_prefix">Нажимая «Оплатить», вы соглашаетесь с </span><a href="#" id="link-pricing-terms" class="cyan-link" data-i18n="terms_link">Условиями использования</a><span data-i18n="terms_and"> и </span><a href="#" id="link-pricing-privacy" class="cyan-link" data-i18n="privacy_link">Политикой конфиденциальности</a>.</p>
               </div>
+              <button type="button" id="btn-pricing-activate-trial" class="hidden" data-i18n="trial_activate_three">Активировать 3 дня бесплатно</button>
             </div>
 
             <!-- TAB 3: SERVER SELECTION (Screen 6) -->
             <div id="tab-servers" class="tab-content">
               <div class="servers-view-container">
+                <div class="mobile-sheet-drag" aria-hidden="true"></div>
+                <div class="mobile-server-sheet-title">
+                  <h2 data-i18n="server_sheet_title">Серверы</h2>
+                  <button type="button" id="btn-back-from-servers" class="mobile-sheet-close"
+                    data-i18n-title="window_close" aria-label="Закрыть">×</button>
+                </div>
+                <p class="mobile-server-sheet-desc" data-i18n="server_sheet_desc">Выберите страну или доверьтесь автоматике.</p>
                 <div class="servers-top-bar">
-                  <button type="button" id="btn-back-from-servers" class="btn-back-pill">
-                    <span>‹</span>
-                    <span data-i18n="back">Назад</span>
-                  </button>
                   <div class="search-input-box">
-                    <span class="search-icon">🔍</span>
+                    <span class="search-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg></span>
                     <input type="text" id="server-search-input" data-i18n-placeholder="server_search_placeholder" placeholder="Поиск сервера или страны..." />
                   </div>
+                  <button type="button" id="btn-refresh-servers" class="btn-refresh-servers" aria-label="Обновить серверы" data-i18n-title="refresh_servers" title="Обновить серверы">
+                    <span aria-hidden="true">↻</span>
+                    <span data-i18n="refresh_servers">Обновить</span>
+                  </button>
+                  <button type="button" id="btn-measure-server-latency" class="btn-refresh-servers btn-measure-server-latency" aria-label="Проверить задержку серверов" data-i18n-title="server_measure_latency" title="Проверить задержку серверов">
+                    <span aria-hidden="true">↻</span>
+                    <span data-latency-label data-i18n="server_measure_latency">Проверить задержку</span>
+                  </button>
                 </div>
+                <p class="server-latency-help" data-i18n="server_latency_help">Задержка — это время ответа самого сервера. VPN включать не нужно.</p>
 
                 <!-- Recommended Auto Card -->
                 <button type="button" id="recommended-server-auto" class="glass-card recommended-server-card selected" data-server-code="auto" aria-pressed="true">
-                  <div class="rec-icon-badge">✨</div>
+                  <div class="rec-icon-badge" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.4 2.35 7.25L21.6 12l-7.25 2.35L12 21.6l-2.35-7.25L2.4 12l7.25-2.35L12 2.4Z"/></svg></div>
                   <div class="rec-server-info">
                     <strong data-i18n="server_auto">Автоматически</strong>
-                    <span data-i18n="server_auto_desc">Выберем лучшее доступное соединение</span>
+                    <span data-i18n="server_auto_desc">Система назначит доступный сервер</span>
                   </div>
                   <div class="radio-selection-dot"></div>
                 </button>
@@ -697,128 +568,367 @@
                 <div id="servers-dynamic-list" class="servers-cards-stack">
                   <!-- Populated by JS -->
                 </div>
+                <p class="mobile-server-sheet-footnote" data-i18n="server_sheet_footnote">Отображаются только серверы, доступные по вашей подписке.</p>
               </div>
             </div>
 
-            <!-- TAB 4: ACCOUNT (Screen 7) -->
-            <div id="tab-account" class="tab-content">
-              <!-- Top Row Cards -->
+            <!-- AccountScreen.kt: minimal profile, access card, two settings rows. -->
+            <div id="tab-account" class="tab-content mobile-account">
               <div class="account-top-cards-row">
-                <!-- User Profile Card -->
-                <div class="glass-card account-profile-card">
-                  <div class="profile-card-globe-art"></div>
-                  <div class="profile-avatar-circle">
-                    <span class="avatar-user-icon">👤</span>
+                <div class="account-profile-card">
+                  <div class="profile-avatar-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>
                   </div>
                   <div class="profile-details-column">
                     <h2 id="acc-user-name" class="profile-name-text">—</h2>
                     <span id="acc-user-email" class="profile-email-text">—</span>
-                    <span id="acc-user-status-pill" class="badge-active-mini">
-                      <span class="dot-green">●</span>
-                      <span data-i18n="active">Активна</span>
-                    </span>
                   </div>
+                  <span id="acc-user-status-pill" class="mobile-account-badge" data-i18n="active">Активен</span>
                 </div>
 
-                <!-- Subscription Management Card -->
-                <div class="glass-card account-sub-card">
-                  <div class="acc-sub-head">
-                    <span class="crown-icon">👑</span>
-                    <span data-i18n="card_sub">Подписка</span>
+                <div class="account-sub-card">
+                  <div id="account-active-state" class="mobile-account-active">
+                    <div class="mobile-account-kicker" data-i18n="account_subscription_eyebrow">ПОДПИСКА BYMEVPN</div>
+                    <div class="mobile-account-days">
+                      <strong id="acc-remaining-days">—</strong>
+                      <span id="acc-days-suffix" data-i18n="account_days_suffix"> дн.</span>
+                    </div>
+                    <p data-i18n="account_days_caption">до окончания доступа</p>
+                    <div class="mobile-account-separator"></div>
+                    <div class="acc-sub-plan-row">
+                      <span data-i18n="account_your_plan">Ваш тариф</span>
+                      <h3 id="acc-plan-name" class="acc-plan-title">—</h3>
+                    </div>
+                    <div class="acc-sub-actions-row">
+                      <button type="button" id="btn-acc-renew" class="btn-secondary btn-acc-renew" data-i18n="account_renew_subscription">Продлить подписку</button>
+                    </div>
                   </div>
-                  <div class="acc-sub-plan-row">
-                    <h3 id="acc-plan-name" class="acc-plan-title">Годовой</h3>
-                    <span id="acc-autorenew-badge" class="badge-active-pill" data-i18n="autorenew_on">Статус автопродления</span>
+                  <div id="account-inactive-state" class="mobile-account-inactive hidden">
+                    <span class="mobile-account-kicker" data-i18n="account_access_eyebrow">ВАШ ДОСТУП</span>
+                    <h3 id="acc-inactive-title" data-i18n="account_inactive_title">Подписка не активна</h3>
+                    <p data-i18n="account_inactive_desc">Оформите подписку, чтобы подключаться к серверам ByMeVPN.</p>
+                    <button type="button" id="btn-account-trial" class="btn-primary" data-i18n="account_free_trial">3 дня бесплатно</button>
+                    <button type="button" id="btn-account-pricing" class="mobile-pricing-link" data-i18n="account_view_plans">Посмотреть тарифы</button>
                   </div>
-                  <p id="acc-plan-validity" class="acc-validity-text">—</p>
-                  
-                  <div class="acc-sub-actions-row">
-                    <button type="button" id="btn-acc-renew" class="btn-primary btn-acc-renew">
-                      <span data-i18n="renew">Продлить</span>
-                      <span class="btn-arrow">›</span>
-                    </button>
-                    <button type="button" id="btn-acc-manage" class="btn-secondary btn-acc-manage">
-                      <span>⚙</span>
-                      <span data-i18n="manage_subscription">Управлять подпиской</span>
-                      <span class="btn-arrow">›</span>
-                    </button>
-                  </div>
+                  <p id="acc-plan-validity" class="hidden"></p>
+                  <span id="acc-autorenew-badge" class="hidden"></span>
                 </div>
               </div>
 
-              <!-- Devices Section -->
-              <div class="account-devices-section" id="btn-acc-open-devices" style="cursor: pointer;">
-                <div class="devices-head-line">
-                  <div class="devices-title-group">
-                    <span class="devices-icon">💻</span>
-                    <strong data-i18n="devices">Мои устройства</strong>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="acc-devices-ratio" class="badge-devices-ratio">—</span>
-                    <span class="card-row-arrow">›</span>
-                  </div>
+              <h3 class="mobile-account-section-label" data-i18n="account_management_section">Управление</h3>
+              <div class="mobile-account-management-group">
+                <div class="account-devices-section" id="btn-acc-open-devices" role="button" tabindex="0">
+                <span class="mobile-account-row-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="14" height="11" rx="2"/><path d="M7 20h12M11 16v4M19 8h3v9h-3"/></svg>
+                </span>
+                <span class="mobile-account-row-copy">
+                  <strong data-i18n="devices">Мои устройства</strong>
+                  <span id="acc-devices-ratio" class="badge-devices-ratio">—</span>
+                </span>
+                <span class="mobile-account-row-arrow" aria-hidden="true">›</span>
+                <div id="acc-devices-list" class="hidden"></div>
                 </div>
-
-                <div id="acc-devices-list" class="devices-cards-stack">
-                  <!-- Dynamically populated from real backend API devices -->
-                </div>
-              </div>
-
-              <!-- Support Card -->
-              <div class="glass-card account-support-card">
-                <div class="support-left">
-                  <span class="support-headset-icon">🎧</span>
-                  <div class="support-texts">
-                    <strong data-i18n="support_title">Поддержка</strong>
-                    <span data-i18n="support_desc">Если у вас возникли вопросы или нужна помощь — мы всегда рядом.</span>
-                  </div>
-                </div>
-                <button type="button" id="btn-acc-open-support" class="btn-secondary support-cta-btn">
-                  <span>💬</span>
-                  <span data-i18n="write_support">Написать в поддержку</span>
-                  <span class="btn-arrow">›</span>
+                <button type="button" id="btn-account-open-pricing" class="mobile-account-settings-row">
+                  <span class="mobile-account-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.7 9a7 7 0 0 1 11.6-2L20 12M4 12l2.7 5a7 7 0 0 0 11.6-2"/></svg>
+                  </span>
+                  <span class="mobile-account-row-copy">
+                    <strong data-i18n="account_manage_plans">Тарифы и оплата</strong>
+                    <span data-i18n="account_manage_plans_desc">Выбрать или продлить тариф</span>
+                  </span>
+                  <span class="mobile-account-row-arrow" aria-hidden="true">›</span>
+                </button>
+                <button type="button" id="btn-account-open-renewal" class="mobile-account-settings-row">
+                  <span class="mobile-account-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.7 9a7 7 0 0 1 11.6-2L20 12M4 12l2.7 5a7 7 0 0 0 11.6-2"/></svg>
+                  </span>
+                  <span class="mobile-account-row-copy">
+                    <strong data-i18n="account_manage_renewal">Автопродление</strong>
+                    <span data-i18n="account_manage_renewal_desc">Посмотреть статус и управлять</span>
+                  </span>
+                  <span class="mobile-account-row-arrow" aria-hidden="true">›</span>
                 </button>
               </div>
 
-              <!-- Account settings parity with Android -->
-              <div class="glass-card settings-group-card account-settings-actions">
-                <h3 style="margin-bottom:14px;" data-i18n="account_settings_title">Настройки аккаунта</h3>
-                <div class="account-settings-button-grid">
-                  <button type="button" id="btn-account-refresh" class="btn-secondary" data-i18n="account_refresh">Обновить данные</button>
-                  <button type="button" id="btn-account-copy-id" class="btn-secondary" data-i18n="account_copy_id">Скопировать ID</button>
-                  <button type="button" id="btn-account-app-settings" class="btn-secondary" data-i18n="account_app_settings">Настройки приложения</button>
-                  <button type="button" id="btn-account-advanced" class="btn-secondary" data-i18n="account_advanced">Дополнительные настройки</button>
-                </div>
-              </div>
-
-              <!-- Footer Actions -->
-              <div class="account-footer-row">
-                <button type="button" id="btn-acc-logout" class="footer-action-btn action-logout">
-                  <span>[→]</span>
-                  <span data-i18n="logout">Выйти из аккаунта</span>
-                </button>
-                <button type="button" id="btn-acc-delete" class="footer-action-btn action-delete">
-                  <span>🗑</span>
-                  <span data-i18n="delete_account">Удалить аккаунт</span>
-                </button>
-              </div>
+              <h3 class="mobile-account-section-label" data-i18n="nav_account">Аккаунт</h3>
+              <button type="button" id="btn-account-settings-open" class="mobile-account-settings-row">
+                <span class="mobile-account-row-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>
+                </span>
+                <span class="mobile-account-row-copy">
+                  <strong data-i18n="account_settings_title">Настройки аккаунта</strong>
+                  <span data-i18n="account_settings_subtitle">Профиль, устройства, подписка</span>
+                </span>
+                <span class="mobile-account-row-arrow" aria-hidden="true">›</span>
+              </button>
             </div>
 
             <!-- TAB 5: SETTINGS (Screen 8) -->
             <div id="tab-settings" class="tab-content">
-              <div class="settings-sections-stack">
-                <!-- Group 1: General -->
+              <!-- SettingsScreen.kt: Подключение → Язык приложения → Дополнительно. -->
+              <div class="settings-sections-stack android-settings-screen">
+                <div class="section-micro-label android-settings-section-label" data-i18n="settings_connection_label">Подключение</div>
+                <div class="glass-card settings-group-card android-settings-essential">
+                  <div class="setting-item-row">
+                    <span class="setting-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9"/><path d="M7 6.8a9 9 0 1 0 10 0"/></svg></span>
+                    <div class="setting-copy-column">
+                      <strong data-i18n="autoconnect_title">Подключаться автоматически</strong>
+                      <span data-i18n="autoconnect_desc">Автоматически включать VPN после входа в приложение, если подписка активна</span>
+                    </div>
+                    <label class="switch-control">
+                      <input type="checkbox" id="set-autoconnect" />
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                  <div class="card-divider-line"></div>
+                  <div class="setting-item-row">
+                    <span class="setting-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 6-5 12 0 18M12 3c5 6 5 12 0 18"/></svg></span>
+                    <div class="setting-copy-column">
+                      <strong data-i18n="bypass_title">Российские сайты напрямую</strong>
+                      <span data-i18n="bypass_desc">Локальные сайты открываются без VPN</span>
+                    </div>
+                    <label class="switch-control">
+                      <input type="checkbox" id="set-bypass" checked />
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="section-micro-label android-settings-section-label" data-i18n="settings_language_section">Язык приложения</div>
+                <div class="glass-card settings-group-card android-settings-language">
+                  <button type="button" id="btn-language-dialog" class="mobile-language-row">
+                    <span class="setting-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 6-5 12 0 18M12 3c5 6 5 12 0 18"/></svg></span>
+                    <span class="setting-copy-column">
+                      <strong data-i18n="language_short_title">Язык</strong>
+                      <span id="current-language-label">Системный</span>
+                    </span>
+                    <span class="mobile-language-chevron" aria-hidden="true">›</span>
+                  </button>
+                </div>
+
                 <div class="glass-card settings-group-card">
                   <div class="settings-group-header">
-                    <div class="settings-group-icon-circle">⚙</div>
+                    <div class="settings-group-icon-circle icon-info" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.3-1.6 2.8M12 17.4h.01"/></svg></div>
                     <div class="settings-group-titles">
-                      <strong data-i18n="set_general_title">Основное</strong>
-                      <span data-i18n="set_general_desc">Удобная работа с ByMeVPN</span>
+                      <strong data-i18n="support_info_title">Поддержка и информация</strong>
+                      <span data-i18n="support_info_desc">Мы всегда рядом</span>
                     </div>
                   </div>
 
+                  <div class="settings-links-grid-2x2">
+                    <div class="setting-link-tile" id="tile-support-telegram" role="button" tabindex="0">
+                      <span class="tile-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.8 13.7.9 12.2c-1.1-.3-1.1-1.1.2-1.6L20.2 3c.9-.3 1.7.2 1.5 1.2Z"/></svg></span>
+                      <strong data-i18n="tile_telegram">Поддержка в Telegram</strong>
+                      <span class="tile-arrow">›</span>
+                    </div>
+                    <div class="setting-link-tile" id="tile-privacy-policy" role="button" tabindex="0">
+                      <span class="tile-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5M8 13h8m-8 4h8"/></svg></span>
+                      <strong data-i18n="tile_privacy">Политика конфиденциальности</strong>
+                      <span class="tile-arrow">›</span>
+                    </div>
+                    <div class="setting-link-tile" id="tile-faq-modal" role="button" tabindex="0">
+                      <span class="tile-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.3-1.6 2.8M12 17.4h.01"/></svg></span>
+                      <strong data-i18n="tile_faq">Частые вопросы</strong>
+                      <span class="tile-arrow">›</span>
+                    </div>
+                    <div class="setting-link-tile" id="tile-terms-of-use" role="button" tabindex="0">
+                      <span class="tile-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5M8 13h8m-8 4h8"/></svg></span>
+                      <strong data-i18n="tile_terms">Условия использования</strong>
+                      <span class="tile-arrow">›</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-micro-label android-settings-section-label" data-i18n="settings_advanced_section">Дополнительно</div>
+                <div class="glass-card settings-group-card android-settings-advanced">
+                  <button type="button" id="row-open-advanced-settings" class="setting-item-row android-advanced-row">
+                    <span class="setting-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.7v2.1m0 14.4v2.1M2.7 12h2.1m14.4 0h2.1M5.4 5.4 6.9 6.9m10.2 10.2 1.5 1.5m0-13.2-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg></span>
+                    <span class="setting-copy-column">
+                      <strong data-i18n="settings_more_title">Расширенные настройки</strong>
+                      <span data-i18n="settings_more_desc">DNS, исключения приложений, уведомления</span>
+                    </span>
+                    <span class="mobile-language-chevron" aria-hidden="true">›</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 6: DEVICES (Mockup 15_devices / DevicesScreen.kt) -->
+            <div id="tab-devices" class="tab-content">
+              <div class="subpage-header-row">
+                <button type="button" class="btn-subpage-back" id="btn-back-from-devices">
+                  <span aria-hidden="true">‹</span> <span data-i18n="back_to_account">Назад к аккаунту</span>
+                </button>
+                <h2 class="subpage-title" data-i18n="subpage_devices_title">Мои устройства</h2>
+              </div>
+
+              <div class="glass-card devices-hero-card">
+                <div class="devices-big-stat-row">
+                  <strong id="devices-hero-current" class="devices-big-number">—</strong>
+                  <span id="devices-hero-slash" class="devices-big-slash" data-i18n="devices_of">из</span>
+                  <span id="devices-hero-max" class="devices-big-max">—</span>
+                </div>
+                <p id="devices-stat-hint" class="devices-stat-hint" data-i18n="devices_stat_hint">Количество подключённых устройств ограничено вашим тарифом.</p>
+                <div id="devices-limit-progress" class="devices-limit-progress hidden" role="progressbar" aria-label="Использование лимита устройств" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span id="devices-limit-progress-fill" class="devices-limit-progress-fill"></span>
+                </div>
+              </div>
+
+              <div id="devices-unavailable-card" class="glass-card devices-unavailable-card hidden" role="status" aria-live="polite">
+                <strong data-i18n="devices_unavailable_title">Список устройств временно недоступен</strong>
+                <p data-i18n="devices_unavailable_desc">Мы не меняли лимит и не удаляли устройства. Повторите загрузку.</p>
+                <button type="button" id="btn-devices-retry" class="btn-primary devices-retry-button">
+                  <span id="devices-retry-label" data-i18n="devices_retry">Повторить</span>
+                </button>
+              </div>
+
+              <div class="glass-card device-item-row devices-current-device">
+                <div class="device-icon-box" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="1.8"/><path d="M2.5 20h19M9 16v2m6-2v2"/></svg></div>
+                <div class="device-info-col">
+                  <strong data-i18n="devices_current_name">Компьютер с Linux</strong>
+                  <span class="device-last-seen" data-i18n="devices_current_details">Linux · это устройство</span>
+                  <span id="devices-current-status" class="device-current-status" data-i18n="devices_current_pending">Ещё не подтверждено сервером</span>
+                </div>
+              </div>
+
+              <div id="devices-other-label" class="section-micro-label hidden" data-i18n="devices_other_label">ДРУГИЕ УСТРОЙСТВА</div>
+              <div id="devices-full-cards-list" class="devices-cards-stack">
+                <!-- Dynamically filled by JS -->
+              </div>
+              <p id="devices-empty-other" class="devices-empty-other hidden" data-i18n="devices_only_current">Пока отображается только это устройство.</p>
+              <div id="devices-upgrade-card" class="glass-card devices-upgrade-card hidden">
+                <strong id="devices-upgrade-title" data-i18n="devices_upgrade_title">Нужно больше устройств?</strong>
+                <p data-i18n="devices_upgrade_help">Доплата за 5 или 10 устройств рассчитывается за оставшийся срок вашей подписки. Выберите лимит и проверьте сумму в Telegram-боте перед оплатой.</p>
+                <button type="button" id="btn-devices-upgrade" class="btn-primary" data-i18n="devices_upgrade_action">Увеличить лимит в Telegram</button>
+                <p class="devices-upgrade-bot-hint" data-i18n="devices_upgrade_bot_hint">В боте откройте подписку → Мои устройства → Увеличить лимит.</p>
+              </div>
+              <div class="glass-card devices-add-card">
+                <strong data-i18n="devices_add_title">ДОБАВИТЬ УСТРОЙСТВО</strong>
+                <p data-i18n="devices_add_desc">Войдите в ByMeVPN на другом устройстве с тем же аккаунтом. Оно появится здесь после регистрации на сервере.</p>
+              </div>
+            </div>
+
+            <!-- RenewalScreen.kt: show only server-confirmed recurring-payment controls. -->
+            <div id="tab-renewal" class="tab-content mobile-renewal">
+              <div class="mobile-renewal-content">
+                <p id="renewal-status-line" class="mobile-renewal-status" role="status" aria-live="polite">Статус: Не удалось проверить</p>
+                <p class="mobile-renewal-intro" data-i18n="renewal_intro">Отключение автопродления не отменяет уже оплаченную подписку. Подключить его можно через Telegram-бота.</p>
+                <p class="mobile-renewal-note" data-i18n="renewal_billing_unavailable">Дата следующего списания, сумма и привязанная карта не предоставляются текущим API приложения. Мы не показываем неподтверждённые данные.</p>
+                <div class="mobile-renewal-actions">
+                  <button type="button" id="btn-renewal-cancel" class="btn-primary hidden">
+                    <span data-i18n="renewal_cancel">Отключить автопродление</span>
+                    <svg class="renewal-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" id="btn-renewal-enable" class="btn-primary hidden">
+                    <span data-i18n="renewal_enable">Включить автопродление</span>
+                    <svg class="renewal-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" id="btn-renewal-telegram" class="btn-secondary hidden">
+                    <span data-i18n="renewal_setup_telegram">Настроить способ оплаты в Telegram</span>
+                    <svg class="renewal-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <p id="renewal-saved-method-hint" class="hidden" data-i18n="renewal_saved_method_hint">Для автопродления нужен ранее сохранённый способ оплаты с вашим согласием.</p>
+                  <button type="button" id="btn-renewal-refresh" class="btn-secondary">
+                    <span id="renewal-refresh-label" data-i18n="renewal_refresh">Обновить статус</span>
+                    <svg class="renewal-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 8: SUPPORT & HELP (SupportScreen.kt) -->
+            <div id="tab-support" class="tab-content">
+              <div class="android-support-shell">
+                <section class="android-support-hero">
+                  <div class="android-support-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M27.2 20.8c2.24-4.16 2.24-9.6-1.6-13.76C20.8 2.88 11.2 2.88 6.4 7.04 2.56 11.2 2.56 17.6 6.4 21.76l-.64 6.4 6.4-2.56c1.28.64 2.56.96 4 .96"/><path d="M12 13.2c0-1.2 1-2.1 2.2-2.1.9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1.2 0 2.2.9 2.2 2.1 0 2-4.2 4.5-4.2 4.5S12 15.2 12 13.2Z"/></svg>
+                  </div>
+                  <h2 class="support-hero-title" data-i18n="support_hero_title">Мы рядом, если&#10;нужна помощь</h2>
+                  <p class="support-hero-subtitle" data-i18n="support_contact_desc">Напишите нам о проблеме или задайте вопрос по работе ByMeVPN.</p>
+                  <button type="button" id="btn-open-support-telegram" class="btn-primary mobile-primary-cta">
+                    <span data-i18n="support_contact_telegram">Написать в поддержку</span>
+                    <svg class="mobile-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </section>
+
+                <h3 class="android-support-section-title" data-i18n="support_resources">Полезное</h3>
+                <div class="android-support-card-group">
+                  <button type="button" class="android-support-row" id="card-support-faq">
+                    <span class="android-support-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1 .8-1.8 1.2-1.8 2.5M12 17h.01"/></svg></span>
+                    <span class="android-support-row-copy"><strong data-i18n="support_faq_title">Ответы на вопросы</strong><span data-i18n="support_faq_desc">Оплата, подключение и устройства</span></span>
+                    <span class="android-support-row-arrow" aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="android-support-row" id="card-support-email">
+                    <span class="android-support-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                    <span class="android-support-row-copy"><strong data-i18n="support_contact_email">Написать по email</strong><span>support@bymevpn.com</span></span>
+                    <span class="android-support-row-arrow" aria-hidden="true">›</span>
+                  </button>
+                </div>
+
+                <h3 class="android-support-section-title" data-i18n="support_feedback_title">Нашли баг или есть идея?</h3>
+                <div class="android-support-card-group">
+                  <button type="button" class="android-support-row" id="card-support-feedback">
+                    <span class="android-support-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.2a2.5 2.5 0 0 1 5 0"/><path d="M7.5 10.5h9a3.5 3.5 0 0 1 0 7h-9a3.5 3.5 0 0 1 0-7Z"/><path d="M4.5 12.5h3M16.5 12.5h3M6 8.5l1.7 1.7M18 8.5l-1.7 1.7M6 19.5l1.7-1.7M18 19.5l-1.7-1.7"/></svg></span>
+                    <span class="android-support-row-copy"><strong data-i18n="support_feedback_row">Написать в поддержку в Telegram</strong><span data-i18n="support_feedback_row_desc">За найденный баг или принятую идею — дни VPN в подарок</span></span>
+                    <span class="android-support-row-arrow" aria-hidden="true">›</span>
+                  </button>
+                </div>
+
+                <h3 class="android-support-section-title information" data-i18n="support_info">Информация</h3>
+                <div class="android-support-card-group">
+                  <button type="button" class="android-support-row" id="card-support-about">
+                    <span class="android-support-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
+                    <span class="android-support-row-copy"><strong data-i18n="support_about">О приложении</strong><span class="version-num" data-app-version="1.2.38">Версия 1.2.38</span></span>
+                    <span class="android-support-row-arrow" aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="android-support-row" id="card-support-legal">
+                    <span class="android-support-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <span class="android-support-row-copy"><strong data-i18n="support_legal">Документы и приватность</strong></span>
+                    <span class="android-support-row-arrow" aria-hidden="true">›</span>
+                  </button>
+                </div>
+                <p class="android-support-footer" data-i18n="support_footer">Поддержка ByMeVPN</p>
+              </div>
+            </div>
+
+            <!-- TAB 9: ADVANCED SETTINGS (AdvancedSettingsScreen.kt) -->
+            <div id="tab-advanced" class="tab-content">
+              <div class="subpage-header-row">
+                <button type="button" class="btn-subpage-back" id="btn-back-from-advanced">
+                  <span aria-hidden="true">‹</span> <span data-i18n="back_to_settings">Назад к настройкам</span>
+                </button>
+                <h2 class="subpage-title" data-i18n="advanced_page_title">Дополнительные настройки</h2>
+              </div>
+
+              <div class="glass-card settings-group-card android-settings-advanced">
+                <button type="button" id="row-open-split-tunnel" class="setting-item-row android-advanced-row">
+                  <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7m3 0h6M4 16h6m3 0h7"/><circle cx="13" cy="8" r="2.2"/><circle cx="12" cy="16" r="2.2"/></svg></span>
+                  <span class="setting-copy-column">
+                    <strong data-i18n="split_title">Раздельное туннелирование</strong>
+                    <span id="split-tunnel-summary" data-i18n="split_summary_off">Исключить приложения из VPN</span>
+                  </span>
+                  <span class="mobile-language-chevron" aria-hidden="true">›</span>
+                </button>
+              </div>
+
+              <section class="android-desktop-advanced">
+                <h3 class="android-desktop-section-title" data-i18n="advanced_desktop_title">Настройки Linux</h3>
+                <p class="android-desktop-section-desc" data-i18n="advanced_desktop_intro">Дополнительные параметры для компьютера.</p>
+                <div class="glass-card settings-group-card">
                   <div class="setting-item-row">
-                    <span class="setting-row-icon">🪟</span>
+                    <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9"/><path d="M7 6.8a9 9 0 1 0 10 0"/></svg></span>
+                    <div class="setting-copy-column">
+                      <strong data-i18n="auto_reconnect_title">Автопереподключение</strong>
+                      <span data-i18n="auto_reconnect_desc">Автоматически возвращать VPN после обрыва связи</span>
+                    </div>
+                    <label class="switch-control">
+                      <input type="checkbox" id="set-autoreconnect" checked />
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                  <div class="card-divider-line"></div>
+                  <div class="setting-item-row">
+                    <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 22h8m-4-3v3M7 8h10M7 12h10"/></svg></span>
                     <div class="setting-copy-column">
                       <strong data-i18n="autostart_title">Запускать вместе с системой</strong>
                       <span data-i18n="autostart_desc">ByMeVPN будет включаться автоматически при запуске компьютера</span>
@@ -828,342 +938,101 @@
                       <span class="switch-slider"></span>
                     </label>
                   </div>
-
                   <div class="card-divider-line"></div>
-                  <div class="setting-item-row">
-                    <span class="setting-row-icon">⏻</span>
-                    <div class="setting-copy-column">
-                      <strong data-i18n="autoconnect_title">Подключаться при запуске</strong>
-                      <span data-i18n="autoconnect_desc">Автоматически подключать VPN при открытии приложения</span>
-                    </div>
-                    <label class="switch-control">
-                      <input type="checkbox" id="set-autoconnect" />
-                      <span class="switch-slider"></span>
-                    </label>
-                  </div>
-
-                  <div class="card-divider-line"></div>
-
                   <div class="setting-item-row">
                     <span class="setting-row-icon">∞</span>
                     <div class="setting-copy-column">
                       <strong data-i18n="background_title">Оставаться подключённым в фоне</strong>
-                      <span data-i18n="background_desc">Фоновая работа в разработке; закрытие окна сейчас отключает VPN</span>
+                      <span data-i18n="background_desc">Закрытие окна скроет приложение в область уведомлений и оставит VPN включённым.</span>
                     </div>
                     <label class="switch-control">
-                      <input type="checkbox" id="set-background" disabled title="Фоновый режим будет доступен после реализации безопасного Linux helper" />
+                      <input type="checkbox" id="set-background" checked />
                       <span class="switch-slider"></span>
                     </label>
                   </div>
-
                   <div class="card-divider-line"></div>
-
                   <div class="setting-item-row">
-                    <span class="setting-row-icon">🌐</span>
+                    <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M4.5 18.5h15"/></svg></span>
                     <div class="setting-copy-column">
-                      <strong data-i18n="bypass_title">Умный обход российских сервисов</strong>
-                      <span data-i18n="bypass_desc">Российские сайты и сервисы будут открываться без VPN</span>
+                      <strong data-i18n="background_updates_title">Фоновое обновление</strong>
+                      <span data-i18n="background_updates_desc">ByMeVPN сам проверяет новые версии и предлагает обновиться</span>
                     </div>
                     <label class="switch-control">
-                      <input type="checkbox" id="set-bypass" checked />
+                      <input type="checkbox" id="set-background-updates" checked />
                       <span class="switch-slider"></span>
                     </label>
                   </div>
-                </div>
-
-                <!-- Group 2: Comfort and Security -->
-                <div class="glass-card settings-group-card">
-                  <div class="settings-group-header">
-                    <div class="settings-group-icon-circle icon-shield">🛡</div>
-                    <div class="settings-group-titles">
-                      <strong data-i18n="set_security_title">Комфорт и защита</strong>
-                      <span data-i18n="set_security_desc">Больше свободы и безопасности в интернете</span>
-                    </div>
-                  </div>
-
-                  <div class="setting-item-row">
-                    <span class="setting-row-icon">⊘</span>
-                    <div class="setting-copy-column">
-                      <strong data-i18n="adblock_title">Блокировка рекламы</strong>
-                      <span data-i18n="adblock_desc">Убирает рекламу на сайтах и в приложениях</span>
-                    </div>
-                    <div class="radio-segmented-group" id="adblock-group">
-                      <label class="seg-radio-option">
-                        <input type="radio" name="adblock" value="none" />
-                        <span data-i18n="adblock_off">Выкл.</span>
-                      </label>
-                      <label class="seg-radio-option">
-                        <input type="radio" name="adblock" value="basic" />
-                        <span data-i18n="adblock_basic">Базовая</span>
-                      </label>
-                      <label class="seg-radio-option">
-                        <input type="radio" name="adblock" value="recommended" checked />
-                        <span data-i18n="adblock_recommended">Рекомендуется</span>
-                      </label>
-                    </div>
-                  </div>
-
                   <div class="card-divider-line"></div>
-
                   <div class="setting-item-row">
-                    <span class="setting-row-icon">🔒</span>
+                    <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></span>
                     <div class="setting-copy-column">
-                      <strong data-i18n="killswitch_title">Аварийная защита</strong>
-                      <span data-i18n="killswitch_desc">Полная аварийная блокировка трафика пока не реализована. Не считайте её активной.</span>
+                      <strong data-i18n="update_check_title">Проверить обновления</strong>
+                      <span id="update-check-status" data-i18n="update_check_idle">Установлена последняя версия</span>
                     </div>
-                    <label class="switch-control">
-                      <input type="checkbox" id="set-killswitch" disabled title="Полная аварийная защита пока в разработке" />
-                      <span class="switch-slider"></span>
-                    </label>
+                    <button type="button" id="btn-check-updates" class="btn-secondary update-check-button" data-i18n="update_check_action">Проверить</button>
                   </div>
                 </div>
-
-                <!-- Group 3: Support and Legal -->
-                <div class="glass-card settings-group-card">
-                  <div class="settings-group-header">
-                    <div class="settings-group-icon-circle icon-info">❓</div>
-                    <div class="settings-group-titles">
-                      <strong data-i18n="support_info_title">Поддержка и информация</strong>
-                      <span data-i18n="support_info_desc">Мы всегда рядом</span>
-                    </div>
-                  </div>
-
-                  <div class="settings-links-grid-2x2">
-                    <div class="setting-link-tile" id="tile-support-telegram">
-                      <span class="tile-icon">✈</span>
-                      <strong data-i18n="tile_telegram">Поддержка в Telegram</strong>
-                      <span class="tile-arrow">›</span>
-                    </div>
-                    <div class="setting-link-tile" id="tile-privacy-policy">
-                      <span class="tile-icon">📄</span>
-                      <strong data-i18n="tile_privacy">Политика конфиденциальности</strong>
-                      <span class="tile-arrow">›</span>
-                    </div>
-                    <div class="setting-link-tile" id="tile-faq-modal">
-                      <span class="tile-icon">❓</span>
-                      <strong data-i18n="tile_faq">Частые вопросы</strong>
-                      <span class="tile-arrow">›</span>
-                    </div>
-                    <div class="setting-link-tile" id="tile-terms-of-use">
-                      <span class="tile-icon">📄</span>
-                      <strong data-i18n="tile_terms">Условия использования</strong>
-                      <span class="tile-arrow">›</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button type="button" id="row-open-advanced-settings" class="btn-secondary btn-wide">
-                  Дополнительные настройки ›
-                </button>
-
-                <!-- Settings Bottom Footer Bar -->
-                <div class="settings-bottom-bar">
-                  <div class="lang-selector-block">
-                    <span class="lang-globe-icon">🌐</span>
-                    <span class="lang-label" data-i18n="app_language">Язык приложения</span>
-                    <div class="lang-segmented-control">
-                      <button type="button" class="lang-btn active" data-lang="ru">
-                        <span>🇷🇺</span> Русский
-                      </button>
-                      <button type="button" class="lang-btn" data-lang="en">
-                        <span>🇬🇧</span> English
-                      </button>
-                    </div>
-                  </div>
-
+                <div class="settings-bottom-bar android-settings-version">
                   <div class="settings-version-block">
                     <div class="version-logo">
                       <svg width="20" height="22" viewBox="0 0 92 104" fill="none">
                         <defs>
                           <linearGradient id="vShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#468ff0"/>
-                            <stop offset="0.55" stop-color="#53bfcf"/>
-                            <stop offset="1" stop-color="#79d9bc"/>
+                            <stop stop-color="#0077ff"/>
+                            <stop offset="0.55" stop-color="#00d8ff"/>
+                            <stop offset="1" stop-color="#42f59b"/>
                           </linearGradient>
                         </defs>
                         <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#vShieldGrad)" stroke-width="7" stroke-linejoin="round"/>
                         <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#vShieldGrad)"/>
                       </svg>
                     </div>
-                    <span class="version-text">ByMeVPN <span class="version-num">Версия 1.2.0</span></span>
+                <span class="version-text">ByMeVPN <span class="version-num" data-app-version="1.2.38">Версия 1.2.38</span></span>
                   </div>
                 </div>
+              </section>
+</div>
 
-              </div>
-            </div>
-
-            <!-- TAB 6: DEVICES (Mockup 15_devices / DevicesScreen.kt) -->
-            <div id="tab-devices" class="tab-content">
+            <!-- TAB 10: SPLIT TUNNELING (SplitTunnelingScreen.kt) -->
+            <div id="tab-split-tunnel" class="tab-content">
               <div class="subpage-header-row">
-                <button type="button" class="btn-subpage-back" id="btn-back-from-devices">
-                  <span>‹</span> Назад к аккаунту
+                <button type="button" class="btn-subpage-back" id="btn-back-from-split-tunnel">
+                  <span aria-hidden="true">‹</span> <span data-i18n="back_to_advanced">Назад к настройкам</span>
                 </button>
-                <h2 class="subpage-title">Мои устройства</h2>
+                <h2 class="subpage-title" data-i18n="split_page_title">Раздельное туннелирование</h2>
               </div>
 
-              <div class="glass-card devices-hero-card">
-                <div class="devices-big-stat-row">
-                  <strong id="devices-hero-current" class="devices-big-number">—</strong>
-                  <span class="devices-big-slash">из</span>
-                  <span id="devices-hero-max" class="devices-big-max">—</span>
-                </div>
-                <p class="devices-stat-label">Устройств подключено к аккаунту</p>
-                <p class="devices-stat-hint">Вы можете использовать ByMeVPN на компьютере, телефоне, планшете и Smart TV одновременно.</p>
-              </div>
-
-              <div class="section-micro-label">ПОДКЛЮЧЁННЫЕ УСТРОЙСТВА</div>
-              <div id="devices-full-cards-list" class="devices-cards-stack">
-                <!-- Dynamically filled by JS -->
-              </div>
-            </div>
-
-            <!-- TAB 7: RENEWAL (RenewalScreen.kt) -->
-            <div id="tab-renewal" class="tab-content">
-              <div class="subpage-header-row">
-                <button type="button" class="btn-subpage-back" id="btn-back-from-renewal">
-                  <span>‹</span> Назад к аккаунту
-                </button>
-                <h2 class="subpage-title">Автопродление</h2>
-              </div>
-
-              <div class="glass-card renewal-hero-card">
-                <div class="renewal-head-group">
-                  <div class="renewal-circle-icon">🔄</div>
-                  <div>
-                    <h3 style="font-size: 18px; margin-bottom: 4px;">Автопродление подписки</h3>
-                    <span id="renewal-current-status-badge" class="badge-active-mini">Отключено</span>
+              <div class="glass-card settings-group-card">
+                <div class="setting-item-row">
+                  <span class="setting-row-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7m3 0h6M4 16h6m3 0h7"/><circle cx="13" cy="8" r="2.2"/><circle cx="12" cy="16" r="2.2"/></svg></span>
+                  <div class="setting-copy-column">
+                    <strong data-i18n="split_toggle_title">Исключения для приложений</strong>
+                    <span data-i18n="split_toggle_desc">Отмеченные приложения идут напрямую без VPN</span>
                   </div>
-                </div>
-                <div class="card-divider-line"></div>
-                <p class="renewal-explanation">
-                  Статус автопродления регулируется платёжным шлюзом ЮKassa. Если автопродление отключено, доступ завершится точно в указанный день без каких-либо неожиданных списаний.
-                </p>
-                <div class="renewal-actions">
-                  <button type="button" id="btn-renewal-switch-pricing" class="btn-primary" style="height: 46px;">
-                    <span>Выбрать или продлить тариф</span>
-                    <span class="btn-arrow">›</span>
-                  </button>
+                  <label class="switch-control">
+                    <input type="checkbox" id="set-split-tunnel" />
+                    <span class="switch-slider"></span>
+                  </label>
                 </div>
               </div>
-            </div>
 
-            <!-- TAB 8: SUPPORT & HELP (SupportScreen.kt) -->
-            <div id="tab-support" class="tab-content">
-              <div class="subpage-header-row">
-                <button type="button" class="btn-subpage-back" id="btn-back-from-support">
-                  <span>‹</span> Назад
-                </button>
-                <h2 class="subpage-title">Помощь</h2>
+              <div id="split-pending-card" class="split-pending-card hidden" role="status">
+                <span data-i18n="split_pending_text">Переподключите VPN, чтобы применить список</span>
+                <button type="button" id="btn-split-reconnect" class="btn-split-reconnect" data-i18n="split_pending_action">Обновить</button>
               </div>
 
-              <div class="glass-card support-hero-card">
-                <div class="support-heart-icon-badge">💬❤️</div>
-                <h2 class="support-hero-title">Мы рядом, если<br/>нужна помощь</h2>
-                <p class="support-hero-subtitle">
-                  Нашли ошибку или придумали улучшение? Напишите нам: за подтверждённые ошибки и принятые предложения добавим дни к подписке.
-                </p>
-                <button type="button" id="btn-open-telegram-support" class="btn-primary btn-glow btn-wide" style="height: 48px;">
-                  <span>✈ Написать в поддержку</span>
-                  <span class="btn-arrow">›</span>
-                </button>
+              <div class="split-toolbar">
+                <span id="split-count-label">Исключено приложений: 0</span>
+                <button type="button" id="btn-split-reset" class="btn-split-reset hidden" data-i18n="split_reset">Сбросить</button>
               </div>
 
-              <div class="section-micro-label">ПОЛЕЗНОЕ</div>
-              <div class="support-items-grid">
-                <div class="glass-card support-action-card" id="card-support-faq" style="cursor: pointer;">
-                  <div class="card-row-left">
-                    <span class="support-card-icon">❓</span>
-                    <div>
-                      <strong>Ответы на вопросы</strong>
-                      <span>Оплата, подключение и устройства</span>
-                    </div>
-                  </div>
-                  <span class="card-row-arrow">›</span>
-                </div>
-
-                <div class="glass-card support-action-card" id="card-support-channel" style="cursor: pointer;">
-                  <div class="card-row-left">
-                    <span class="support-card-icon">📢</span>
-                    <div>
-                      <strong>Новости ByMeVPN</strong>
-                      <span>Обновления и новые локации</span>
-                    </div>
-                  </div>
-                  <span class="card-row-arrow">›</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB 9: ADVANCED SETTINGS (AdvancedSettingsScreen.kt) -->
-            <div id="tab-advanced" class="tab-content">
-              <div class="subpage-header-row">
-                <button type="button" class="btn-subpage-back" id="btn-back-from-advanced">
-                  <span>‹</span> Назад к настройкам
-                </button>
-                <h2 class="subpage-title">Дополнительные настройки</h2>
+              <div class="split-search-row">
+                <input id="split-search" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="split_search_placeholder" placeholder="Поиск приложения…" aria-label="Поиск приложения" />
+                <button type="button" id="btn-split-clear-search" class="split-search-clear hidden" aria-label="Очистить">×</button>
               </div>
 
-              <div class="glass-card advanced-hero-card">
-                <div class="advanced-header-group">
-                  <span class="advanced-gear-icon">🛠</span>
-                  <div>
-                    <h3 style="font-size: 17px; margin-bottom: 4px;">Параметры движка sing-box и TUN</h3>
-                    <span style="font-size: 12px; color: var(--text-secondary);">Низкоуровневая конфигурация системного туннеля</span>
-                  </div>
-                </div>
-                <div class="card-divider-line"></div>
-
-                <div class="advanced-param-row">
-                  <div>
-                    <strong>Сетевой интерфейс TUN</strong>
-                    <span>Linux TUN с автоматической маршрутизацией</span>
-                  </div>
-                  <span class="badge-tech-pill">ByMeVPN (MTU 1400)</span>
-                </div>
-
-                <div class="card-divider-line"></div>
-
-                <div class="advanced-param-row">
-                  <div>
-                    <strong>Защита DNS и IPv6 (TUN)</strong>
-                    <span>Безопасность маршрутов и DNS требует проверки на Linux</span>
-                  </div>
-                  <span class="badge-tech-pill">Проверка не завершена</span>
-                </div>
-
-                <div class="card-divider-line"></div>
-
-                <div class="advanced-param-row">
-                  <div>
-                    <strong>Защита от рекурсии маршрутов</strong>
-                    <span>auto_detect_interface предотвращает рекурсивную маршрутизацию</span>
-                  </div>
-                  <span class="badge-tech-pill">Настроено в sing-box</span>
-                </div>
-
-                <div class="card-divider-line"></div>
-
-                <div class="advanced-param-row">
-                  <div>
-                    <strong data-i18n="dns_title">DNS-провайдер</strong>
-                    <span data-i18n="dns_desc">Применяется при следующем подключении VPN</span>
-                  </div>
-                  <select id="set-dns-mode" aria-label="DNS provider" class="advanced-dns-select">
-                    <option value="cloudflare">Cloudflare</option>
-                    <option value="adguard">AdGuard</option>
-                    <option value="google">Google DNS</option>
-                  </select>
-                </div>
-                <div class="card-divider-line"></div>
-
-                <div class="advanced-param-row">
-                  <div>
-                    <strong>Шлюз локальных сетей (Bypass LAN)</strong>
-                    <span>Локальные адреса RFC 1918 (192.168.x.x, 10.x.x.x) открываются напрямую</span>
-                  </div>
-                  <span class="badge-tech-pill active">ip_is_private</span>
-                </div>
-              </div>
+              <div id="split-app-list" class="split-app-list" role="list"></div>
+              <p id="split-status" class="split-status hidden" role="status" aria-live="polite">Приложения не найдены</p>
             </div>
 
           </div>
@@ -1176,11 +1045,22 @@
     <!-- MODALS & DIALOGS                               -->
     <!-- ============================================== -->
 
+    <!-- TrialActivatedDialog.kt parity: confirm access, then return to VPN. -->
+    <div id="modal-trial-success" class="modal-backdrop hidden">
+      <div class="glass-card modal-window trial-success-window">
+        <div class="trial-success-mark" aria-hidden="true">✓</div>
+        <h2 data-i18n="trial_success_title">Пробный период активирован!</h2>
+        <p data-i18n="trial_success_desc">Вам доступны 3 дня ByMeVPN. Приятного пользования!</p>
+        <p id="trial-success-servers-pending" class="trial-success-servers-pending hidden" data-i18n="trial_success_servers_pending">Список серверов обновляется — он появится на главном экране.</p>
+        <button type="button" class="btn-primary trial-success-continue" data-close-modal="modal-trial-success" data-i18n="trial_success_continue">К подключению</button>
+      </div>
+    </div>
+
     <!-- Paywall Modal (PaywallSheet.kt) -->
     <div id="modal-paywall" class="modal-backdrop hidden">
       <div class="glass-card modal-window modal-paywall-window">
         <div class="paywall-head-bar">
-          <div class="badge-premium-crown">👑 ПРЕМИУМ</div>
+          <div class="badge-premium-crown" data-i18n="paywall_premium">ПРЕМИУМ</div>
           <button type="button" class="btn-modal-close" data-close-modal="modal-paywall">×</button>
         </div>
 
@@ -1189,47 +1069,47 @@
             <svg width="68" height="78" viewBox="0 0 92 104" fill="none">
               <defs>
                 <linearGradient id="pwShieldGrad" x1="2" y1="80" x2="94" y2="17" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#468ff0"/>
-                  <stop offset="0.55" stop-color="#53bfcf"/>
-                  <stop offset="1" stop-color="#79d9bc"/>
+                  <stop stop-color="#0077ff"/>
+                  <stop offset="0.55" stop-color="#00d8ff"/>
+                  <stop offset="1" stop-color="#42f59b"/>
                 </linearGradient>
               </defs>
               <path d="M15 11Q46 -1 77 11Q90 44 72 72Q60 88 46 100Q32 88 20 72Q2 44 15 11Z" stroke="url(#pwShieldGrad)" stroke-width="6" stroke-linejoin="round"/>
               <path d="M12 51C21 26 35 34 46 44C57 34 72 26 80 51C71 75 58 67 46 55C34 67 21 75 12 51ZM17 51C24 61 31 59 41 51C31 42 23 40 17 51ZM51 51C62 59 70 61 75 51C69 40 61 42 51 51Z" fill="url(#pwShieldGrad)"/>
             </svg>
           </div>
-          <h2 class="paywall-title">Активируйте ByMeVPN</h2>
-          <p class="paywall-subtitle">Свободный интернет без ограничений и блокировок</p>
+          <h2 class="paywall-title" data-i18n="paywall_activate_title">Активируйте ByMeVPN</h2>
+          <p class="paywall-subtitle" data-i18n="paywall_subtitle_safe">Доступ к совместимым VPN-серверам без сложной настройки</p>
         </div>
 
         <!-- Features Bullets -->
         <div class="paywall-features-card">
           <div class="paywall-feature-row">
-            <span class="pf-icon">⚡</span>
+            <span class="pf-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.5 4.6 13h5.9l-.8 8.5L19.5 10h-6.2l-.1-7.5Z"/></svg></span>
             <div>
-              <strong>Скорость до 1 Гбит/с</strong>
-              <span>YouTube 4K, Reels, игры и скачивание без задержек</span>
+              <strong data-i18n="paywall_speed_claim">Скорость зависит от сети и сервера</strong>
+              <span data-i18n="feature_speed_desc">Реальная скорость зависит от вашего подключения</span>
             </div>
           </div>
           <div class="paywall-feature-row">
-            <span class="pf-icon">🛡️</span>
+            <span class="pf-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 20 6v5.4c0 4.5-3.1 7.8-8 9.6-4.9-1.8-8-5.1-8-9.6V6l8-3Z"/></svg></span>
             <div>
-              <strong>VLESS Reality & Hysteria 2</strong>
-              <span>Полная маскировка трафика от блокировок</span>
+              <strong data-i18n="feature_protocol_title">VLESS + Reality</strong>
+              <span data-i18n="feature_protocol_desc">Доступен на совместимых серверах</span>
             </div>
           </div>
           <div class="paywall-feature-row">
-            <span class="pf-icon">🚫</span>
+            <span class="pf-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></span>
             <div>
-              <strong>Блокировка рекламы</strong>
-              <span>AdGuard DNS защищает от баннеров и слежки</span>
+              <strong data-i18n="feature_adblock_title">Блокировка рекламы</strong>
+              <span data-i18n="paywall_dns_claim">DNS-фильтрация зависит от выбранного режима</span>
             </div>
           </div>
           <div class="paywall-feature-row">
-            <span class="pf-icon">📱</span>
+            <span class="pf-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.8" width="12" height="18.4" rx="2.2"/><path d="M10 5.8h4M11 18h2"/></svg></span>
             <div>
-              <strong>До 10 устройств на аккаунт</strong>
-              <span>Телефон, ПК, планшет, Smart TV</span>
+              <strong data-i18n="feature_devices_title">Тарифы на 2, 5 и 10 устройств</strong>
+              <span data-i18n="feature_devices_desc">Лимит зависит от выбранного тарифа</span>
             </div>
           </div>
         </div>
@@ -1237,19 +1117,19 @@
         <!-- 3-Day Free Trial Highlight Box -->
         <div class="paywall-trial-promo-card">
           <div class="trial-promo-texts">
-            <span class="gift-icon">🎁</span>
+            <span class="gift-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5A2.5 2.5 0 1 1 11 4.5L12 7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5L12 7Z"/></svg></span>
             <div>
-              <strong>Попробуйте 3 дня бесплатно</strong>
-              <span>Без привязки карты • Все серверы сразу</span>
+              <strong data-i18n="trial_try_three">Попробуйте 3 дня бесплатно</strong>
+              <span data-i18n="paywall_trial_desc">Без привязки карты • Все серверы сразу</span>
             </div>
           </div>
           <button type="button" id="btn-paywall-trial" class="btn-primary btn-glow btn-wide" style="height: 46px; margin-top: 10px;">
-            <span>Активировать 3 дня бесплатно</span>
+            <span data-i18n="trial_activate_three">Активировать 3 дня бесплатно</span>
           </button>
         </div>
 
         <div class="paywall-or-divider" style="margin: 16px 0 10px 0; text-align: center; color: var(--text-muted); font-size: 12px; font-weight: 600;">
-          <span>Или выберите тариф:</span>
+          <span data-i18n="paywall_choose_plan">Или выберите тариф:</span>
         </div>
 
         <!-- Mini Tariffs -->
@@ -1259,8 +1139,8 @@
               <div class="tariff-radio-ring"></div>
               <div class="tariff-titles">
                 <div class="tariff-name-row">
-                  <strong>12 месяцев</strong>
-                  <span class="gift-badge">+ 3 в подарок</span>
+                  <strong data-i18n="paywall_12months">12 месяцев</strong>
+                  <span class="gift-badge" data-i18n="gift_three_months">+ 3 в подарок</span>
                 </div>
                 <span class="tariff-subnote">—</span>
               </div>
@@ -1272,9 +1152,9 @@
               <div class="tariff-radio-ring"></div>
               <div class="tariff-titles">
                 <div class="tariff-name-row">
-                  <strong>1 месяц</strong>
+                  <strong data-i18n="paywall_1month">1 месяц</strong>
                 </div>
-                <span class="tariff-subnote">30 дней</span>
+                <span class="tariff-subnote" data-i18n="duration_30days">30 дней</span>
               </div>
             </div>
             <strong class="tariff-price-bold">—</strong>
@@ -1282,14 +1162,34 @@
         </div>
 
         <button type="button" id="btn-paywall-yookassa-action" class="btn-primary btn-wide" style="height: 48px; margin-top: 14px;">
-          <span>Оплатить через ЮKassa</span>
+          <span data-i18n="paywall_pay_yookassa">Оплатить через ЮKassa</span>
           <span class="btn-arrow">›</span>
         </button>
 
         <button type="button" id="btn-paywall-tg-action" class="btn-secondary btn-wide" style="height: 44px; margin-top: 8px;">
-          <span>✈ Оплатить через Telegram-бота</span>
+          <span data-i18n="paywall_pay_telegram">Оплатить через Telegram-бота</span>
           <span class="btn-arrow">›</span>
         </button>
+      </div>
+    </div>
+
+    <div id="modal-password-reset" class="modal-backdrop hidden">
+      <div class="modal-window auth-reset-window" role="dialog" aria-modal="true" aria-labelledby="auth-reset-title">
+        <h3 id="auth-reset-title" data-i18n="auth_reset_title">Восстановление пароля</h3>
+        <p id="auth-reset-confirmation" class="hidden" role="status" data-i18n="auth_reset_success">Если аккаунт с этим email существует, мы отправим ссылку для смены пароля.</p>
+        <form id="auth-reset-form" novalidate>
+          <p data-i18n="auth_reset_intro">Введите email аккаунта. Ссылка придёт на почту.</p>
+          <label class="auth-reset-email-label" for="auth-reset-email">Email</label>
+          <input id="auth-reset-email" type="email" autocomplete="email" aria-describedby="auth-reset-error" required>
+          <p id="auth-reset-error" class="auth-field-error hidden" role="alert"></p>
+          <div class="auth-reset-actions">
+            <button type="button" class="neon-link" id="btn-auth-reset-cancel" data-close-modal="modal-password-reset" data-i18n="cancel">Отмена</button>
+            <button type="submit" class="neon-link" id="btn-auth-reset-send" data-i18n="auth_reset_send">Отправить</button>
+          </div>
+        </form>
+        <div id="auth-reset-finished-actions" class="auth-reset-actions hidden">
+          <button type="button" class="neon-link" id="btn-auth-reset-done" data-close-modal="modal-password-reset">OK</button>
+        </div>
       </div>
     </div>
 
@@ -1297,7 +1197,7 @@
     <div id="modal-telegram" class="modal-backdrop hidden">
       <div class="glass-card modal-window modal-telegram-window">
         <div class="modal-head">
-          <div class="modal-icon-badge tg-badge-icon">✈</div>
+          <div class="modal-icon-badge tg-badge-icon" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.8 13.7.9 12.2c-1.1-.3-1.1-1.1.2-1.6L20.2 3c.9-.3 1.7.2 1.5 1.2Z"/></svg></div>
           <h3 data-i18n="tg_modal_title">Вход через Telegram</h3>
           <button type="button" class="btn-modal-close" data-close-modal="modal-telegram">×</button>
         </div>
@@ -1305,16 +1205,16 @@
         <div id="tg-oauth-waiting" class="tg-oauth-box">
           <div class="tg-radar-spinner">
             <div class="radar-ping"></div>
-            <div class="radar-core">✈</div>
+            <div class="radar-core" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.8 13.7.9 12.2c-1.1-.3-1.1-1.1.2-1.6L20.2 3c.9-.3 1.7.2 1.5 1.2Z"/></svg></div>
           </div>
-          <h4 class="tg-oauth-step-title">Подтвердите вход в Telegram-боте</h4>
+          <h4 class="tg-oauth-step-title" data-i18n="telegram_auth_confirm">Подтвердите вход в Telegram-боте</h4>
           <p class="modal-desc">
-            Мы открыли Telegram-бота <strong>@ByMeVPNbot</strong>.<br/>
-            Нажмите <strong>СТАРТ</strong> (или кнопку подтверждения) в боте для завершения входа.
+            <span data-i18n="telegram_opened_bot">Откройте Telegram-бота</span> <strong>@ByMeVPNbot</strong>.
+            <span data-i18n="telegram_finish_login">Нажмите START или подтвердите вход в боте.</span>
           </p>
           <div class="tg-oauth-actions">
             <button type="button" id="btn-tg-reopen" class="btn-primary btn-tg-reopen">
-              <span>✈</span> Открыть бота в Telegram
+              <svg class="byme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.8 13.7.9 12.2c-1.1-.3-1.1-1.1.2-1.6L20.2 3c.9-.3 1.7.2 1.5 1.2Z"/></svg> <span data-i18n="telegram_auth_open">Открыть бота в Telegram</span>
             </button>
             <div class="tg-polling-indicator">
               <span class="spinner-mini"></span>
@@ -1329,63 +1229,68 @@
       </div>
     </div>
 
-    <!-- Google OAuth Status Modal -->
-    <div id="modal-google" class="modal-backdrop hidden">
-      <div class="glass-card modal-window modal-google-window">
-        <div class="modal-head">
-          <div class="modal-icon-badge google-badge-icon">G</div>
-          <h3 data-i18n="google_modal_title">Вход через Google</h3>
-          <button type="button" class="btn-modal-close" data-close-modal="modal-google">×</button>
-        </div>
-        <p class="modal-desc" style="line-height: 1.5; color: var(--text-secondary); margin-bottom: 16px;">
-          Серверная верификация Google OAuth в текущей версии отключена на стороне бэкенда (<code style="color: var(--neon-cyan);">GOOGLE_AUTH_SERVER_VERIFIED = false</code>).
-          <br><br>
-          Для безопасной работы, пожалуйста, используйте:
-          <br>• Вход по <strong>Email и паролю</strong>
-          <br>• Быстрый вход в 1 клик через <strong>Telegram-бота</strong>
-        </p>
-        <div class="modal-actions-row" style="justify-content: flex-end;">
-          <button type="button" class="btn-primary" data-close-modal="modal-google" style="min-width: 120px;">
-            <span>Понятно</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- FAQ Modal -->
     <div id="modal-faq" class="modal-backdrop hidden">
       <div class="glass-card modal-window modal-faq-window">
-        <div class="modal-head">
-          <div class="modal-icon-badge">❓</div>
-          <h3 data-i18n="faq_title">Часто задаваемые вопросы</h3>
-          <button type="button" class="btn-modal-close" data-close-modal="modal-faq">×</button>
+        <div class="modal-head faq-modal-head">
+          <div class="faq-heading-copy">
+            <h3 data-i18n="faq_title">Частые вопросы</h3>
+          </div>
+          <button type="button" class="btn-modal-close" data-close-modal="modal-faq" data-i18n-title="faq_close_label" aria-label="Закрыть частые вопросы">×</button>
         </div>
         <div class="faq-accordion-list">
           <div class="faq-accordion-item">
-            <button type="button" class="faq-item-toggle">
-              <span data-i18n="faq_q1">Как работает протокол VLESS + Reality?</span>
-              <span class="faq-arrow">▼</span>
+            <button type="button" class="faq-item-toggle" data-faq-index="0" aria-expanded="false" aria-controls="faq-answer-1">
+              <span class="faq-question" data-i18n="faq_q1">Серверы не загружаются</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             </button>
-            <div class="faq-item-body" data-i18n="faq_a1">
-              Протокол маскирует зашифрованный VPN-трафик под обычные TLS-сессии к популярным зарубежным веб-сервисам, делая его неотличимым от посещения защищённых сайтов и устойчивым к блокировкам.
+            <div id="faq-answer-1" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a1">Проверьте интернет и нажмите «Обновить» в разделе серверов. Если список остаётся пустым, перезапустите приложение: последние сохранённые локации подгрузятся сразу.</div>
             </div>
           </div>
           <div class="faq-accordion-item">
-            <button type="button" class="faq-item-toggle">
-              <span data-i18n="faq_q2">Что даёт «Умный обход российских сервисов»?</span>
-              <span class="faq-arrow">▼</span>
+            <button type="button" class="faq-item-toggle" data-faq-index="1" aria-expanded="false" aria-controls="faq-answer-2">
+              <span class="faq-question" data-i18n="faq_q2">Как выбрать сервер</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             </button>
-            <div class="faq-item-body" data-i18n="faq_a2">
-              Сайты с доменами .ru, .рф, .su, российские банки и государственные порталы направляются напрямую минуя VPN, что обеспечивает максимальную скорость и отсутствие капч.
+            <div id="faq-answer-2" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a2">«Автоматически» выбирает сервер с наименьшей задержкой. Страну можно указать вручную: число рядом с названием показывает время ответа сервера, зелёное — меньше 200 мс.</div>
             </div>
           </div>
           <div class="faq-accordion-item">
-            <button type="button" class="faq-item-toggle">
-              <span data-i18n="faq_q3">Как отменить автопродление подписки?</span>
-              <span class="faq-arrow">▼</span>
+            <button type="button" class="faq-item-toggle" data-faq-index="2" aria-expanded="false" aria-controls="faq-answer-3">
+              <span class="faq-question" data-i18n="faq_q3">Подключение занимает несколько секунд</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             </button>
-            <div class="faq-item-body" data-i18n="faq_a3">
-              Отключить автопродление можно в любой момент на вкладке «Аккаунт» -> «Управлять подпиской» без штрафов и скрытых комиссий.
+            <div id="faq-answer-3" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a3">Перед подключением приложение проверяет, что выбранный сервер действительно передаёт трафик. При повторном подключении к тому же серверу результат проверки переиспользуется, поэтому оно проходит быстрее.</div>
+            </div>
+          </div>
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-item-toggle" data-faq-index="3" aria-expanded="false" aria-controls="faq-answer-4">
+              <span class="faq-question" data-i18n="faq_q4">VPN включён, но интернет не работает</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </button>
+            <div id="faq-answer-4" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a4">Нажмите «Проверить снова» на главном экране или выберите другую страну. Если сайты по-прежнему не открываются, переподключитесь: сеть Linux придёт в обычное состояние автоматически.</div>
+            </div>
+          </div>
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-item-toggle" data-faq-index="4" aria-expanded="false" aria-controls="faq-answer-5">
+              <span class="faq-question" data-i18n="faq_q5">VPN отключается при блокировке Linux</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </button>
+            <div id="faq-answer-5" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a5">Включите «Оставаться подключённым в фоне» в дополнительных настройках. При переходе компьютера в сон Linux приостанавливает сетевую активность.</div>
+            </div>
+          </div>
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-item-toggle" data-faq-index="5" aria-expanded="false" aria-controls="faq-answer-6">
+              <span class="faq-question" data-i18n="faq_q6">Лимит устройств и пробный период</span>
+              <span class="faq-disclosure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </button>
+            <div id="faq-answer-6" class="faq-item-body" aria-hidden="true">
+              <div class="faq-item-body-inner" data-i18n="faq_a6">Пробный период активируется на главном экране один раз на аккаунт. Освободить слот можно в «Моих устройствах», увеличить лимит — в Telegram-боте.</div>
             </div>
           </div>
         </div>
@@ -1396,7 +1301,7 @@
     <div id="modal-legal" class="modal-backdrop hidden">
       <div class="glass-card modal-window modal-faq-window">
         <div class="modal-head">
-          <div class="modal-icon-badge">📄</div>
+          <div class="modal-icon-badge" aria-hidden="true"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5M8 13h8m-8 4h8"/></svg></div>
           <h3 id="legal-modal-title">Документы</h3>
           <button type="button" class="btn-modal-close" data-close-modal="modal-legal">×</button>
         </div>
@@ -1406,9 +1311,9 @@
 
     <!-- Confirm Modal -->
     <div id="modal-confirm" class="modal-backdrop hidden">
-      <div class="glass-card modal-window">
+      <div class="glass-card modal-window" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
         <div class="modal-head">
-          <div class="modal-icon-badge" id="confirm-badge">⚠️</div>
+          <div class="modal-icon-badge" id="confirm-badge"><svg class="byme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.3 4.2-8 14a1.8 1.8 0 0 0 1.6 2.7h16.2a1.8 1.8 0 0 0 1.6-2.7l-8-14a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5m0 3h.01"/></svg></div>
           <h3 id="confirm-title">Подтверждение</h3>
           <button type="button" class="btn-modal-close" data-close-modal="modal-confirm">×</button>
         </div>
@@ -1417,6 +1322,102 @@
           <button type="button" class="btn-secondary" data-close-modal="modal-confirm" data-i18n="cancel">Отмена</button>
           <button type="button" id="btn-confirm-accept" class="btn-primary" data-i18n="confirm">Подтвердить</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Android-inspired account controls, grouped for desktop and accessible on mobile. -->
+    <div id="modal-account-settings" class="modal-backdrop hidden">
+      <div class="glass-card modal-window mobile-account-settings-modal account-settings-dialog">
+        <div class="modal-head account-settings-dialog-head">
+          <div>
+            <h3 data-i18n="account_settings_title">Настройки аккаунта</h3>
+            <p class="account-settings-intro" data-i18n="account_settings_intro">Данные профиля и управление аккаунтом</p>
+          </div>
+          <button type="button" class="btn-modal-close" data-close-modal="modal-account-settings" data-i18n-title="window_close" aria-label="Закрыть">×</button>
+        </div>
+        <section class="account-settings-profile-card" aria-labelledby="account-settings-profile-title">
+          <h4 id="account-settings-profile-title" data-i18n="account_settings_identity">Профиль</h4>
+          <dl>
+            <div><dt data-i18n="account_field_name">Имя</dt><dd id="account-settings-profile-name">—</dd></div>
+            <div><dt data-i18n="account_field_email">Email</dt><dd id="account-settings-profile-email">—</dd></div>
+          </dl>
+          <div class="account-settings-copy-row">
+            <span data-i18n="account_id_label">ID аккаунта</span>
+            <button type="button" id="btn-account-copy-id" class="account-copy-id" data-i18n="account_copy_id" disabled>Скопировать ID</button>
+          </div>
+        </section>
+        <div class="account-settings-button-grid">
+<section class="account-settings-section identity">
+          <div class="account-settings-rows">
+            <button type="button" id="btn-account-password-reset" class="account-settings-action hidden">
+              <span class="account-settings-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 7-7 2 2-2 2 1 1-2 2-1-1-3 3"/></svg></span>
+              <span class="account-settings-action-copy"><strong data-i18n="account_password_reset">Сменить пароль</strong><small data-i18n="account_password_reset_desc">Получить ссылку на почту</small></span>
+              <span class="card-row-arrow" aria-hidden="true">›</span>
+            </button>
+            <button type="button" id="btn-acc-open-support" class="account-settings-action" data-close-modal="modal-account-settings">
+              <span class="account-settings-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="12" width="4" height="7" rx="2"/><rect x="18" y="12" width="4" height="7" rx="2"/><path d="M20 19a5 5 0 0 1-5 3h-3"/></svg></span>
+              <span class="account-settings-action-copy"><strong data-i18n="support_title">Поддержка</strong><small data-i18n="account_settings_help_desc">Связаться со службой поддержки</small></span>
+              <span class="account-settings-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </section>
+        </div>
+        <button type="button" id="btn-account-refresh" class="btn-secondary account-settings-refresh" data-i18n="account_refresh">Обновить данные</button>
+        <div class="account-settings-text-actions">
+          <button type="button" id="btn-acc-logout" class="account-settings-text-action" data-close-modal="modal-account-settings" data-i18n="logout">Выйти</button>
+          <button type="button" id="btn-acc-delete" class="account-settings-text-action danger" data-close-modal="modal-account-settings" data-i18n="delete_account">Удалить аккаунт</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android SettingsScreen.kt: language selection is a dialog, not a segmented control on the settings page. -->
+    <div id="modal-language" class="modal-backdrop hidden">
+      <div class="glass-card modal-window mobile-language-modal">
+        <div class="modal-head">
+          <h3 data-i18n="language_dialog_title">Язык приложения</h3>
+          <button type="button" class="btn-modal-close" data-close-modal="modal-language" aria-label="Закрыть">×</button>
+        </div>
+        <p class="modal-desc" data-i18n="language_dialog_desc">Выберите язык приложения.</p>
+        <div class="lang-segmented-control">
+          <button type="button" class="lang-btn active" data-lang="system" data-close-modal="modal-language">
+            <span class="mobile-language-radio" aria-hidden="true"></span>
+            <span data-i18n="system_language">Системный</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="ru" data-close-modal="modal-language">
+            <span class="mobile-language-radio" aria-hidden="true"></span>
+            <span>Русский</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" data-close-modal="modal-language">
+            <span class="mobile-language-radio" aria-hidden="true"></span>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Read-only TUN and Xray health. No keys or raw logs leave the client. -->
+    <div id="modal-vpn-health" class="modal-backdrop hidden">
+      <div class="glass-card modal-window mobile-account-settings-modal mobile-vpn-health-modal">
+        <div class="modal-head">
+          <h3 data-i18n="vpn_health_title">Проверка подключения</h3>
+          <button type="button" class="btn-modal-close" data-close-modal="modal-vpn-health" aria-label="Закрыть">×</button>
+        </div>
+        <p class="modal-desc" data-i18n="vpn_health_desc">Проверка выполняется локально. Пароли и ключи не отображаются.</p>
+        <div id="vpn-health-details" class="mobile-health-results" role="status" aria-live="polite">—</div>
+        <button type="button" id="btn-vpn-health-refresh" class="btn-secondary"
+                data-i18n="vpn_health_refresh">Проверить повторно</button>
+      </div>
+    </div>
+
+    <!-- In-app update offer: the app checks by itself, no browser needed. -->
+    <div id="update-banner" class="update-banner hidden" role="status" aria-live="polite">
+      <div class="update-banner-copy">
+        <strong id="update-banner-title">Доступно обновление</strong>
+        <span id="update-banner-text">Приложение обновится само, ничего скачивать не нужно.</span>
+      </div>
+      <div class="update-banner-actions">
+        <button type="button" id="btn-update-install" class="btn-primary update-banner-button">Обновить</button>
+        <button type="button" id="btn-update-later" class="btn-secondary update-banner-button">Позже</button>
       </div>
     </div>
 

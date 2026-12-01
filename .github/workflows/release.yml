@@ -1,0 +1,132 @@
+name: Release Linux App
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag / Release version (e.g. v1.2.38). Empty uses tauri.conf.json.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+env:
+  LINUX_BUILD_DEPS: >-
+    build-essential curl wget file unzip libwebkit2gtk-4.1-dev libxdo-dev
+    libssl-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+    libdbus-1-dev libsoup-3.0-dev
+
+jobs:
+  build-linux:
+    name: Build and publish Linux packages
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Linux build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y $LINUX_BUILD_DEPS
+
+      - name: Fetch and verify the pinned Xray runtime
+        run: bash scripts/setup-runtime.sh
+
+      - name: Frontend contract tests
+        run: |
+          node --check ui/app.js
+          node --test tests/*.test.mjs
+
+      - name: Run unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build Tauri .deb and .AppImage
+        run: npx --yes @tauri-apps/cli@2 build
+
+      - name: Install, verify the bundled engine and uninstall the package
+        run: bash scripts/smoke-package.sh
+
+      - name: Collect packages and checksums
+        run: bash scripts/package-linux.sh
+
+      - name: Resolve release tag
+        id: release
+        shell: bash
+        run: |
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ inputs.tag_name }}" ]]; then
+            tag="${{ inputs.tag_name }}"
+          else
+            tag="v${version}"
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "Publishing ${tag} for ByMeVPN ${version}"
+
+      - name: Upload build artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ByMeVPN-Linux-Release
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ByMeVPN Linux ${{ steps.release.outputs.tag }}
+          body: |
+            ## ByMeVPN для Linux
+
+            ### Файлы установки
+            * **`ByMeVPN_*_amd64.AppImage`** — портативный образ: скачайте, выдайте право на запуск (`chmod +x`) и откройте. Внутри проверенные Xray-core и базы маршрутизации.
+            * **`ByMeVPN_*_amd64.deb`** — пакет для Debian/Ubuntu (`sudo apt install ./ByMeVPN_*_amd64.deb`).
+            * **`SHA256SUMS.txt`** — контрольные суммы обоих файлов.
+
+            Приложение обновляется само: оно проверяет этот раздел Releases и устанавливает новую версию без похода на сайт. Скачанный пакет сверяется с контрольной суммой из того же выпуска — подменённый или повреждённый файл не запускается.
+
+            ### Первый запуск
+            Для создания TUN-интерфейса нужны права на сетевые настройки. `pkexec` запросит пароль администратора при подключении; чтобы не вводить его каждый раз, выдайте права движку один раз:
+
+            ```bash
+            sudo setcap cap_net_admin,cap_net_raw+ep /usr/lib/ByMeVPN/vendor/runtime/linux-x64/xray
+            ```
+
+            ### Проверка целостности
+            `sha256sum -c SHA256SUMS.txt` в папке с загруженными файлами.
+
+            Состояние приёмки и незакрытые проверки — [docs/LINUX_RELEASE_GATE.md](https://github.com/Brof14/ByMeVPN-app-Linux/blob/main/docs/LINUX_RELEASE_GATE.md).
+          files: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/SHA256SUMS.txt
+          draft: false
+          prerelease: false
+          make_latest: true
+          fail_on_unmatched_files: true

@@ -186,7 +186,7 @@ checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
 
 [[package]]
 name = "bymevpn"
-version = "1.2.1"
+version = "1.2.38"
 dependencies = [
  "base64 0.22.1",
  "keyring",
@@ -200,6 +200,7 @@ dependencies = [
  "tokio",
  "url",
  "uuid",
+ "windows-sys 0.60.2",
  "winreg",
 ]
 
@@ -3735,7 +3736,19 @@ dependencies = [
  "mio",
  "pin-project-lite",
  "socket2",
+ "tokio-macros",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "tokio-macros"
+version = "2.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
 ]
 
 [[package]]
