@@ -3039,7 +3039,7 @@ pub async fn auto_reconnect_if_due(app: AppHandle) {
 /// return a subscription URL, a key, an IP address, or the raw Xray log.
 #[tauri::command]
 pub async fn vpn_health_report(
-    app: AppHandle,
+    _app: AppHandle,
     state: State<'_, AppState>,
 ) -> Result<Value, String> {
     let (process_tracked, baseline_ip, tunnel_started_at, probe_auth) = {

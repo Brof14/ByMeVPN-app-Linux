@@ -6,7 +6,7 @@
 //! `MimeType=x-scheme-handler/bymevpn;` launcher registered with `xdg-mime`,
 //! so a link opens the installed client instead of a second copy.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 const AUTOSTART_FILE: &str = "bymevpn.desktop";
 const SCHEME_FILE: &str = "bymevpn.desktop";
@@ -175,6 +175,6 @@ mod tests {
         } else {
             assert!(!value.starts_with('"'));
         }
-        assert!(Path::new(value.trim_matches('"')).is_absolute());
+        assert!(std::path::Path::new(value.trim_matches('"')).is_absolute());
     }
 }
