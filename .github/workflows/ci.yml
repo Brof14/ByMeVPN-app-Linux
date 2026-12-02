@@ -118,6 +118,8 @@ jobs:
           path: dist
       - name: Fetch the reference engine for the hash comparison
         run: bash scripts/setup-runtime.sh
+      - name: Refresh package lists
+        run: sudo apt-get update
       - name: Install, verify the bundled engine and uninstall
         env:
           BYMEVPN_PACKAGE_DIR: ${{ github.workspace }}/dist

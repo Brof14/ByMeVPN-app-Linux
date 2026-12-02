@@ -43,11 +43,17 @@ echo "Package: $deb"
 echo "Declared dependencies: $(dpkg-deb --field "$deb" Depends)"
 
 # apt (not raw dpkg) so a missing runtime dependency is reported as the reason
-# instead of an opaque half-configured package.
-if ! sudo apt-get install -y "$deb"; then
-  echo "ERROR: $package_name did not install" >&2
-  dpkg-deb --field "$deb" Depends >&2
-  exit 1
+# instead of an opaque half-configured package. A mirror that lags behind the
+# archive answers with 404 for a package the index still lists, so retry once
+# after refreshing the lists.
+if ! sudo apt-get install -y --fix-missing "$deb"; then
+  echo "Retrying the install after refreshing the package lists" >&2
+  sudo apt-get update || true
+  if ! sudo apt-get install -y --fix-missing "$deb"; then
+    echo "ERROR: $package_name did not install" >&2
+    dpkg-deb --field "$deb" Depends >&2
+    exit 1
+  fi
 fi
 trap 'sudo apt-get purge -y "$package_name" || true' EXIT
 
