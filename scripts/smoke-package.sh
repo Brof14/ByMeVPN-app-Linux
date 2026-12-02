@@ -53,6 +53,8 @@ trap 'sudo apt-get purge -y "$package_name" || true' EXIT
 
 if [[ ! -x "/$runtime_path" ]]; then
   echo "ERROR: installed engine is missing or not executable at /$runtime_path" >&2
+  ls -l "/$runtime_path" >&2 || true
+  dpkg -L "$package_name" | grep -E 'vendor/runtime' >&2 || true
   exit 1
 fi
 expected="$(sha256sum "$ROOT/vendor/runtime/linux-x64/xray" | cut -d' ' -f1)"
@@ -63,6 +65,8 @@ if [[ "$expected" != "$actual" ]]; then
 fi
 
 # The AppImage carries the same engine tree; extract it (no FUSE needed) and check.
+# A freshly downloaded artifact has lost its executable bit, so restore it first.
+chmod +x "${appimages[0]}"
 extract_dir="$(mktemp -d)"
 cleanup_extract() { rm -rf "$extract_dir"; }
 trap 'cleanup_extract; sudo apt-get purge -y "$package_name" || true' EXIT
