@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# Install the built package on the runner, prove the bundled engine is really
-# there, then remove it again.
+# Install the built package, prove the bundled engine is really there, then
+# remove it again.
 #
-# This is the Linux counterpart of smoke-nsis.ps1: a package that merely builds
-# is not evidence that it installs, that the hash-verified engine ships at its
-# app-relative path, or that removal is clean.
+# This is the Linux counterpart of the Windows installer smoke test: a package
+# that merely builds is not evidence that it installs, that the hash-verified
+# engine ships at its app-relative path, or that removal is clean.
+#
+# BYMEVPN_PACKAGE_DIR points at the directory holding the built .deb and
+# .AppImage (default: the Tauri bundle output).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUNDLE="$ROOT/src-tauri/target/release/bundle"
+PACKAGES="${BYMEVPN_PACKAGE_DIR:-$ROOT/src-tauri/target/release/bundle}"
 
-shopt -s nullglob
-debs=("$BUNDLE"/deb/*.deb)
-appimages=("$BUNDLE"/appimage/*.AppImage)
-shopt -u nullglob
+mapfile -t debs < <(find "$PACKAGES" -maxdepth 2 -type f -name '*.deb' 2>/dev/null | sort)
+mapfile -t appimages < <(find "$PACKAGES" -maxdepth 2 -type f -name '*.AppImage' 2>/dev/null | sort)
 
 if [[ ${#debs[@]} -eq 0 || ${#appimages[@]} -eq 0 ]]; then
-  echo "ERROR: expected both a .deb and an .AppImage under $BUNDLE" >&2
+  echo "ERROR: expected a .deb and a .AppImage under $PACKAGES" >&2
+  find "$PACKAGES" -maxdepth 2 -type f >&2 || true
   exit 1
 fi
 
@@ -25,6 +27,7 @@ package_name="$(dpkg-deb --field "$deb" Package)"
 contents="$(dpkg-deb --contents "$deb")"
 
 runtime_path="$(printf '%s\n' "$contents" | awk '{print $6}' | grep -E '/vendor/runtime/linux-x64/xray$' | head -n1)"
+runtime_path="${runtime_path#./}"
 if [[ -z "$runtime_path" ]]; then
   echo "ERROR: the package does not ship vendor/runtime/linux-x64/xray" >&2
   exit 1
@@ -36,8 +39,17 @@ for asset in geoip.dat geosite.dat; do
   fi
 done
 
-sudo dpkg -i "$deb"
-trap 'sudo dpkg --purge --force-all "$package_name" || true' EXIT
+echo "Package: $deb"
+echo "Declared dependencies: $(dpkg-deb --field "$deb" Depends)"
+
+# apt (not raw dpkg) so a missing runtime dependency is reported as the reason
+# instead of an opaque half-configured package.
+if ! sudo apt-get install -y "$deb"; then
+  echo "ERROR: $package_name did not install" >&2
+  dpkg-deb --field "$deb" Depends >&2
+  exit 1
+fi
+trap 'sudo apt-get purge -y "$package_name" || true' EXIT
 
 if [[ ! -x "/$runtime_path" ]]; then
   echo "ERROR: installed engine is missing or not executable at /$runtime_path" >&2
@@ -50,10 +62,10 @@ if [[ "$expected" != "$actual" ]]; then
   exit 1
 fi
 
-# The AppImage carries the same engine tree; extract (no FUSE needed) and check.
+# The AppImage carries the same engine tree; extract it (no FUSE needed) and check.
 extract_dir="$(mktemp -d)"
 cleanup_extract() { rm -rf "$extract_dir"; }
-trap 'cleanup_extract; sudo dpkg --purge --force-all "$package_name" || true' EXIT
+trap 'cleanup_extract; sudo apt-get purge -y "$package_name" || true' EXIT
 (cd "$extract_dir" && "${appimages[0]}" --appimage-extract >/dev/null)
 appimage_engine="$(find "$extract_dir/squashfs-root" -path '*/vendor/runtime/linux-x64/xray' -type f | head -n1)"
 if [[ -z "$appimage_engine" ]]; then
@@ -61,7 +73,7 @@ if [[ -z "$appimage_engine" ]]; then
   exit 1
 fi
 
-sudo dpkg --purge "$package_name"
+sudo apt-get purge -y "$package_name"
 trap - EXIT
 cleanup_extract
 if [[ -e "/$runtime_path" ]]; then

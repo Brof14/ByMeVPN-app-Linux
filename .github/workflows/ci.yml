@@ -68,8 +68,6 @@ jobs:
     name: Build .deb and .AppImage
     needs: [frontend, rust]
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -91,8 +89,6 @@ jobs:
         run: bash scripts/setup-runtime.sh
       - name: Build Tauri .deb and .AppImage
         run: npx --yes @tauri-apps/cli@2 build
-      - name: Install, verify the bundled engine and uninstall the package
-        run: bash scripts/smoke-package.sh
       - name: Package artefacts and checksums
         run: bash scripts/package-linux.sh
       - name: Upload Linux installers
@@ -105,3 +101,24 @@ jobs:
             dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+
+  # A separate job keeps the install log short: the build output would otherwise
+  # bury the one line that explains a failed install.
+  package-smoke:
+    name: Install and uninstall the packages
+    needs: [package-linux]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Download the built installers
+        uses: actions/download-artifact@v4
+        with:
+          name: ByMeVPN-Linux-Installers
+          path: dist
+      - name: Fetch the reference engine for the hash comparison
+        run: bash scripts/setup-runtime.sh
+      - name: Install, verify the bundled engine and uninstall
+        env:
+          BYMEVPN_PACKAGE_DIR: ${{ github.workspace }}/dist
+        run: bash scripts/smoke-package.sh
