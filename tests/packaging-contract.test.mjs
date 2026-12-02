@@ -24,10 +24,10 @@ test('Rust loader prioritizes packaged resources and recognizes pre-fix Tauri la
 
 test('package smoke test installs the package, verifies the engine and uninstalls', () => {
   const script = read('scripts/smoke-package.sh');
-  assert.match(script, /dpkg -i "\$deb"/);
+  assert.match(script, /apt-get install -y "\$deb"/);
   assert.match(script, /vendor\/runtime\/linux-x64\/xray/);
   assert.match(script, /sha256sum/);
-  assert.match(script, /dpkg --purge/);
+  assert.match(script, /apt-get purge -y "\$package_name"/);
   assert.match(script, /--appimage-extract/);
   for (const name of ['xray', 'geoip.dat', 'geosite.dat']) {
     assert.ok(script.includes(name), 'missing check for ' + name);
