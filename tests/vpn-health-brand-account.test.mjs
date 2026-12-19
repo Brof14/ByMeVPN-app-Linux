@@ -40,9 +40,10 @@ test('unknown auto-renewal is neutral and does not imply disabled payments', () 
 test('account settings remain functionally complete and accessible', () => {
   const section = html.split('id="modal-account-settings"')[1]?.split('id="modal-language"')[0] || '';
   for (const id of ['btn-account-refresh','btn-account-copy-id','btn-acc-open-support',
-    'btn-acc-logout','btn-acc-delete','btn-account-password-reset']) {
+    'btn-acc-logout','btn-acc-delete']) {
     assert.match(section, new RegExp('id="' + id + '"'));
   }
+  assert.doesNotMatch(section, /btn-account-password-reset|password-reset/);
   const accountScreen = html.split('id="tab-account"')[1]?.split('id="tab-settings"')[0] || '';
   for (const id of ['btn-acc-open-devices','btn-account-open-pricing',
     'btn-account-open-renewal','btn-account-settings-open']) {
