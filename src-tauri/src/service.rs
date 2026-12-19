@@ -369,16 +369,6 @@ pub struct AuthResult {
     pub subscription: Option<Subscription>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct EmailRegistrationResult {
-    pub verification_required: bool,
-    pub email: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub user: Option<UserProfile>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub subscription: Option<Subscription>,
-}
-
 fn http(_app: &AppHandle) -> Result<Client, String> {
     if let Some(client) = API_CLIENT.get() {
         return Ok(client.clone());
@@ -914,97 +904,49 @@ pub async fn telegram_check_session(
 }
 
 #[tauri::command]
-pub async fn auth_login(
+pub async fn auth_request_email_code(
     app: AppHandle,
     email: String,
-    password: String,
-) -> Result<AuthResult, String> {
-    let generation = AUTH_GENERATION.load(Ordering::SeqCst);
-    let id = install_id(&app)?;
-    let value = request(
-        &app,
-        Method::POST,
-        "/auth/login",
-        Some(json!({"email":email.trim(),"password":password,"install_id":id})),
-        false,
-        false,
-    )
-    .await?;
-    store_auth(value, generation).await
-}
-
-#[tauri::command]
-pub async fn auth_request_password_reset(app: AppHandle, email: String) -> Result<(), String> {
-    let email = email.trim();
-    if email.is_empty() || email.len() > 254 || !email.contains('@') {
+    name: Option<String>,
+) -> Result<(), String> {
+    let normalized_email = email.trim().to_lowercase();
+    if normalized_email.is_empty()
+        || normalized_email.len() > 254
+        || !normalized_email.contains('@')
+        || normalized_email.chars().any(char::is_whitespace)
+    {
         return Err("Введите корректный email.".into());
     }
-    let value = request(
-        &app,
-        Method::POST,
-        "/auth/password-reset/request",
-        Some(json!({"email": email})),
-        false,
-        false,
-    )
-    .await?;
-    if value.get("status").and_then(Value::as_str) != Some("accepted") {
-        return Err("Сервер не подтвердил запрос восстановления пароля.".into());
-    }
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn auth_register(
-    app: AppHandle,
-    email: String,
-    password: String,
-    name: String,
-) -> Result<EmailRegistrationResult, String> {
-    let generation = AUTH_GENERATION.load(Ordering::SeqCst);
-    let password_length = password.chars().count();
-    if !(10..=128).contains(&password_length) {
-        return Err("Пароль должен содержать от 10 до 128 символов.".into());
-    }
-    let normalized_email = email.trim().to_string();
+    let display_name = name
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| normalized_email.split('@').next().unwrap_or("User").to_string());
     let id = install_id(&app)?;
     let value = request(
         &app,
         Method::POST,
-        "/auth/register",
+        "/auth/email/request-code",
         Some(json!({
             "email": normalized_email,
-            "password": password,
-            "name": name.trim(),
-            "install_id": id,
-            "supports_email_code": true
+            "name": display_name,
+            "install_id": id
         })),
         false,
         false,
     )
     .await?;
-
-    if value.get("verification_required").and_then(Value::as_bool) == Some(true) {
-        let response_email = value
-            .get("email")
-            .and_then(Value::as_str)
-            .unwrap_or(&normalized_email)
-            .to_string();
-        return Ok(EmailRegistrationResult {
-            verification_required: true,
-            email: response_email,
-            user: None,
-            subscription: None,
-        });
+    if value.get("status").and_then(Value::as_str) != Some("accepted") {
+        return Err("Сервер не подтвердил отправку кода.".into());
     }
+    Ok(())
+}
 
-    let auth = store_auth(value, generation).await?;
-    Ok(EmailRegistrationResult {
-        verification_required: false,
-        email: auth.user.email.clone(),
-        user: Some(auth.user),
-        subscription: auth.subscription,
-    })
+fn validate_email_code(code: &str) -> Result<(), String> {
+    if code.len() == 6 && code.bytes().all(|byte| byte.is_ascii_digit()) {
+        Ok(())
+    } else {
+        Err("Введите шестизначный код из письма.".into())
+    }
 }
 
 #[tauri::command]
@@ -1014,9 +956,7 @@ pub async fn auth_verify_email_code(
     code: String,
 ) -> Result<AuthResult, String> {
     let normalized_email = email.trim();
-    if code.len() != 6 || !code.bytes().all(|byte| byte.is_ascii_digit()) {
-        return Err("Введите шестизначный код из письма.".into());
-    }
+    validate_email_code(&code)?;
     let generation = AUTH_GENERATION.load(Ordering::SeqCst);
     let value = request(
         &app,
