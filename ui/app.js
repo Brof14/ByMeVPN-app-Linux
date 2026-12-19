@@ -309,8 +309,6 @@ const I18N = {
     account_settings_advanced_desc: "Сеть, маршруты и диагностика",
     account_settings_help_desc: "Связаться со службой поддержки",
     account_settings_logout_desc: "Завершить текущий сеанс",
-    account_password_reset: "Сменить пароль",
-    account_password_reset_desc: "Получить ссылку на почту",
     account_settings_delete_desc: "Удалить аккаунт и доступ к VPN",
     language_short_title: "Язык",
     language_dialog_title: "Язык приложения",
@@ -369,9 +367,7 @@ const I18N = {
     terms_and: " и ",
     privacy_link: "Политикой конфиденциальности",
     email_placeholder: "Адрес эл. почты",
-    password_placeholder: "Пароль",
-    new_password_placeholder: "Пароль (10–128 символов)",
-    repeat_password_placeholder: "Повторите пароль",
+    send_email_code: "Получить код",
     email_code_title: "Проверьте почту",
     email_code_label: "Код из письма",
     email_code_verify: "Подтвердить email",
@@ -407,7 +403,6 @@ const I18N = {
     auth_reset_intro: 'Введите email аккаунта. Ссылка придёт на почту.',
     auth_reset_send: 'Отправить',
     login_title: 'Вход',
-    reset_password: 'Забыли пароль?',
     login_subtitle: 'Войдите в свой аккаунт ByMeVPN',
     continue_google: 'Продолжить с Google',
     or_email: 'или по почте',
@@ -714,8 +709,6 @@ const I18N = {
     account_settings_advanced_desc: "Network, routing and diagnostics",
     account_settings_help_desc: "Contact support",
     account_settings_logout_desc: "End the current session",
-    account_password_reset: "Change password",
-    account_password_reset_desc: "Receive a reset link by email",
     account_settings_delete_desc: "Delete your account and VPN access",
     language_short_title: "Language",
     language_dialog_title: "App language",
@@ -774,9 +767,7 @@ const I18N = {
     terms_and: " and ",
     privacy_link: "Privacy Policy",
     email_placeholder: "Email address",
-    password_placeholder: "Password",
-    new_password_placeholder: "Password (10–128 characters)",
-    repeat_password_placeholder: "Confirm password",
+    send_email_code: "Send sign-in code",
     email_code_title: "Check your email",
     email_code_label: "Email verification code",
     email_code_verify: "Verify email",
@@ -807,12 +798,7 @@ const I18N = {
     auth_retry_session: 'Retry account verification',
     auth_register_divider: 'OR USE EMAIL',
     auth_already_registered: 'Already have an account?',
-    auth_reset_title: 'Password recovery',
-    auth_reset_success: 'If an account with this email exists, we will send a password reset link.',
-    auth_reset_intro: 'Enter your account email. The link will arrive by email.',
-    auth_reset_send: 'Send',
     login_title: 'Sign In',
-    reset_password: 'Forgot password?',
     login_subtitle: 'Sign in to your ByMeVPN account',
     continue_google: 'Continue with Google',
     or_email: 'or with email',
@@ -1590,32 +1576,10 @@ function setupEventListeners() {
     });
   });
 
-  // Password visibility toggles. Keep the SVG intact and express the state
-  // with aria-pressed so the icon cannot degrade to a platform emoji.
-  document.querySelectorAll('.btn-password-toggle').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const box = btn.closest('.input-field-box');
-      const input = box?.querySelector('input');
-      if (input) {
-        const visible = input.type === 'password';
-        input.type = visible ? 'text' : 'password';
-        btn.setAttribute('aria-pressed', String(visible));
-        btn.setAttribute('aria-label', visible
-          ? uiText('Скрыть пароль', 'Hide password')
-          : uiText('Показать пароль', 'Show password'));
-        input.focus({ preventScroll: true });
-      }
-    });
-  });
-
   // Clear a field error as soon as the user corrects that field.
   for (const [inputId, errorId] of [
     ['login-email', 'login-email-error'],
-    ['login-password', 'login-password-error'],
-    ['register-email', 'register-email-error'],
-    ['register-password', 'register-password-error'],
-    ['register-password-confirm', 'register-password-confirm-error']
+    ['register-email', 'register-email-error']
   ]) {
     document.getElementById(inputId)?.addEventListener('input', () => {
       setFieldError(errorId, '', inputId);
@@ -1624,11 +1588,10 @@ function setupEventListeners() {
 
   // Forms submission
   document.getElementById('form-login')?.addEventListener('submit', handleLogin);
-  document.getElementById('btn-reset-password')?.addEventListener('click', handlePasswordReset);
   document.getElementById('form-register')?.addEventListener('submit', handleRegister);
   document.getElementById('btn-email-code-verify')?.addEventListener('click', handleEmailVerification);
   document.getElementById('btn-email-code-resend')?.addEventListener('click', handleEmailCodeResend);
-  document.getElementById('btn-email-code-change')?.addEventListener('click', returnToRegistrationForm);
+  document.getElementById('btn-email-code-change')?.addEventListener('click', returnToEmailForm);
   document.getElementById('email-verification-code')?.addEventListener('input', event => {
     event.target.value = String(event.target.value || '').replace(/[^0-9]/g, '').slice(0, 6);
     const error = document.getElementById('email-code-error');
@@ -1687,7 +1650,6 @@ function setupEventListeners() {
     await refreshAccountSnapshot(true);
     await loadAvailableServers();
   });
-  document.getElementById('btn-account-password-reset')?.addEventListener('click', handleAccountPasswordReset);
   document.getElementById('btn-account-copy-id')?.addEventListener('click', handleCopyAccountId);
   document.getElementById('btn-account-settings-open')?.addEventListener('click', () => openModal('modal-account-settings'));
   document.getElementById('btn-language-dialog')?.addEventListener('click', () => openModal('modal-language'));
@@ -2860,12 +2822,9 @@ const TOAST_EN = Object.freeze({
   "ID аккаунта скопирован": "Account ID copied.",
   "Не удалось скопировать ID": "Could not copy the account ID.",
   "Копирование недоступно на этом устройстве": "Copy is unavailable on this device.",
-  "Введите email и пароль": "Enter your email and password.",
   "Вход выполнен": "Signed in successfully.",
   "Не удалось войти": "Sign-in failed.",
   "Заполните обязательные поля": "Complete the required fields.",
-  "Минимальная длина пароля — 6 символов": "Use a password of at least 6 characters.",
-  "Пароли не совпадают": "Passwords do not match.",
   "Аккаунт создан": "Account created.",
   "Не удалось зарегистрироваться": "Could not create your account.",
   "Вход через Google отменён.": "Google sign-in canceled.",
@@ -3346,9 +3305,6 @@ function updateUserUi() {
   if (profileEmail) profileEmail.textContent = state.user.email || 'ByMeVPN';
   const copyId = document.getElementById('btn-account-copy-id');
   if (copyId) copyId.disabled = !String(state.user.id ?? '').trim();
-  const reset = document.getElementById('btn-account-password-reset');
-  const email = typeof state.user.email === 'string' ? state.user.email.trim() : '';
-  reset?.classList?.toggle('hidden', state.user.is_google === true || !email.includes('@') || email === 'user@bymevpn.app');
 }
 
 function renewalStatusPresentation(value) {
@@ -4912,13 +4868,6 @@ function applyLanguage(lang) {
       el.title = value;
       el.setAttribute('aria-label', value);
     }
-  });
-
-  document.querySelectorAll('.btn-password-toggle').forEach(btn => {
-    const visible = btn.closest('.input-field-box')?.querySelector('input')?.type === 'text';
-    btn.setAttribute('aria-label', visible
-      ? uiText('Скрыть пароль', 'Hide password')
-      : uiText('Показать пароль', 'Show password'));
   });
 
   // Recompute dynamic server/account/status labels as well as static titles.
