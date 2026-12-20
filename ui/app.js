@@ -101,6 +101,7 @@ const state = {
     killSwitch: false,
     language: 'system'
   },
+  killSwitchStatus: null,
   currentTab: 'tab-home',
   serverSearchQuery: '',
   activeAccountId: null,
@@ -178,7 +179,7 @@ const I18N = {
     trial_all_locations: "Полный доступ ко всем локациям для новых пользователей",
     trial_no_cancel: "Все серверы сразу • Без оплаты и карты",
     background_unavailable_tip: "Открыть ByMeVPN можно из области уведомлений",
-    killswitch_unavailable_tip: "Полная аварийная защита пока не реализована",
+    killswitch_unavailable_tip: "Аварийная защита работает в приложении ByMeVPN для Linux",
     renewal_intro: "Отключение автопродления не отменяет уже оплаченную подписку. Подключить его можно через Telegram-бота.",
     renewal_billing_unavailable: "Дата следующего списания, сумма и привязанная карта не предоставляются текущим API приложения. Мы не показываем неподтверждённые данные.",
     renewal_status_prefix: "Статус:",
@@ -336,6 +337,22 @@ const I18N = {
     vpn_health_title: "Проверка подключения",
     vpn_health_desc: "Проверка выполняется локально. Пароли и ключи не отображаются.",
     vpn_health_refresh: "Проверить повторно",
+    service_title: "Служба VPN",
+    service_checking: "Проверяем состояние…",
+    service_unavailable: "Служба VPN недоступна. Переустановите приложение.",
+    service_ready: "готова к подключению",
+    service_connected: "соединение установлено",
+    service_failed: "соединение не работает",
+    service_ipv4_inside: "IPv4 через VPN",
+    service_ipv4_outside: "IPv4 не защищён",
+    service_ipv6_inside: "IPv6 защищён",
+    service_ipv6_outside: "IPv6 без защиты",
+    service_dns_inside: "DNS через VPN",
+    service_dns_outside: "DNS не подтверждён",
+    diagnostics_copy: "Скопировать отчёт",
+    diagnostics_copied: "Отчёт скопирован. В нём нет ключей и личных данных.",
+    diagnostics_copy_failed: "Не удалось скопировать отчёт.",
+    diagnostics_logs: "Открыть журнал",
     home_location_title: "МЕСТОПОЛОЖЕНИЕ",
     home_server_connected: "Подключено",
     no_plan_title_line2: "Одно касание.",
@@ -497,7 +514,14 @@ const I18N = {
     adblock_basic: 'Базовая',
     adblock_recommended: 'Рекомендуется',
     killswitch_title: 'Аварийная защита',
-    killswitch_desc: 'Полная аварийная блокировка пока не реализована.',
+    killswitch_desc: 'Проверяем состояние…',
+    killswitch_off: 'Выключена. Обычный интернет работает как всегда.',
+    killswitch_arming: 'Готовим защиту…',
+    killswitch_active: 'Включена: обход VPN заблокирован.',
+    killswitch_recovering: 'Восстанавливаем защиту…',
+    killswitch_failed: 'Не удалось включить защиту.',
+    killswitch_recovery: 'Нужно восстановить защиту.',
+    killswitch_unavailable: 'Служба защиты недоступна. Переустановите ByMeVPN.',
     support_info_title: 'Поддержка и информация',
     support_info_desc: 'Мы всегда рядом',
     tile_telegram: 'Поддержка в Telegram',
@@ -578,7 +602,7 @@ const I18N = {
     trial_all_locations: "Access all available locations for new users",
     trial_no_cancel: "All servers • No payment or card",
     background_unavailable_tip: "Open ByMeVPN from the notification area",
-    killswitch_unavailable_tip: "A full kill switch is not implemented yet",
+    killswitch_unavailable_tip: "The kill switch runs in the ByMeVPN Linux app",
     renewal_intro: "Turning off auto-renewal does not cancel paid access. To enable it, use the Telegram bot.",
     renewal_billing_unavailable: "The current app API does not supply the next charge date, amount, or linked card. Unverified billing details are not displayed.",
     renewal_status_prefix: "Status:",
@@ -736,6 +760,22 @@ const I18N = {
     vpn_health_title: "Connection diagnostics",
     vpn_health_desc: "Local checks only. Passwords and keys are not displayed.",
     vpn_health_refresh: "Check again",
+    service_title: "VPN service",
+    service_checking: "Checking the current state…",
+    service_unavailable: "The VPN service is unavailable. Reinstall the app.",
+    service_ready: "ready to connect",
+    service_connected: "connected",
+    service_failed: "connection failed",
+    service_ipv4_inside: "IPv4 through the VPN",
+    service_ipv4_outside: "IPv4 unprotected",
+    service_ipv6_inside: "IPv6 protected",
+    service_ipv6_outside: "IPv6 unprotected",
+    service_dns_inside: "DNS through the VPN",
+    service_dns_outside: "DNS unconfirmed",
+    diagnostics_copy: "Copy report",
+    diagnostics_copied: "Report copied. It contains no keys or personal data.",
+    diagnostics_copy_failed: "The report could not be copied.",
+    diagnostics_logs: "Open log",
     home_location_title: "LOCATION",
     home_server_connected: "Connected",
     no_plan_title_line2: "One tap away.",
@@ -893,7 +933,14 @@ const I18N = {
     adblock_basic: 'Basic',
     adblock_recommended: 'Recommended',
     killswitch_title: 'Kill Switch',
-    killswitch_desc: 'Full kill switch protection is not available yet.',
+    killswitch_desc: 'Checking the current state…',
+    killswitch_off: 'Off. Normal internet works as usual.',
+    killswitch_arming: 'Preparing protection…',
+    killswitch_active: 'On: bypassing the VPN is blocked.',
+    killswitch_recovering: 'Restoring protection…',
+    killswitch_failed: 'Protection could not be enabled.',
+    killswitch_recovery: 'Protection needs repair.',
+    killswitch_unavailable: 'The protection service is unavailable. Reinstall ByMeVPN.',
     support_info_title: 'Help & Legal',
     support_info_desc: 'Always by your side',
     tile_telegram: 'Telegram Support',
@@ -1848,6 +1895,20 @@ function setupEventListeners() {
   document.getElementById('btn-vpn-health-check')?.addEventListener('click', () => {
     openModal('modal-vpn-health');
     void refreshVpnHealth();
+    void loadServiceHealth();
+  });
+  document.getElementById('btn-service-logs')?.addEventListener('click', () => {
+    void showServiceLogs();
+  });
+  document.getElementById('btn-diagnostics-copy')?.addEventListener('click', async () => {
+    const result = document.getElementById('diagnostics-copy-result');
+    try {
+      const report = await invoke('diagnostics_report');
+      await navigator.clipboard.writeText(report);
+      if (result) result.textContent = uiText(I18N.ru.diagnostics_copied, I18N.en.diagnostics_copied);
+    } catch (_) {
+      if (result) result.textContent = uiText(I18N.ru.diagnostics_copy_failed, I18N.en.diagnostics_copy_failed);
+    }
   });
   document.getElementById('btn-vpn-health-refresh')?.addEventListener('click', () => {
     void refreshVpnHealth();
@@ -1875,6 +1936,17 @@ function setupEventListeners() {
   document.getElementById('btn-update-install')?.addEventListener('click', () => void installAvailableUpdate());
   document.getElementById('btn-update-later')?.addEventListener('click', dismissUpdateBanner);
   document.getElementById('set-bypass')?.addEventListener('change', (e) => handleSettingChange('bypassRu', e.target.checked));
+  document.getElementById('set-killswitch')?.addEventListener('change', (e) => {
+    void setKillSwitchEnabled(e.target.checked === true);
+  });
+  void refreshKillSwitchStatus();
+  void refreshServiceStatus();
+  setInterval(() => {
+    if (!document.hidden) {
+      void refreshKillSwitchStatus();
+      void refreshServiceStatus();
+    }
+  }, 6000);
   document.getElementById('set-dns-mode')?.addEventListener('change', e => handleSettingChange('dnsMode', e.target.value));
 
   // Language buttons
@@ -2376,6 +2448,63 @@ async function handleDeleteAccount() {
   );
 }
 
+// What the protection service really is, as reported by Windows and by the
+// service itself. This is the difference between "not installed", "still
+// starting" and "running but not answering", which one sentence used to hide.
+async function loadServiceHealth() {
+  const summary = document.getElementById('service-health-summary');
+  try {
+    const health = await invoke('service_health');
+    if (summary) {
+      const running = health?.state === 'running';
+      const message = running
+        ? uiText('Служба защиты работает.', 'The protection service is running.')
+        : [health?.message, health?.hint].filter(Boolean).join(' ');
+      summary.textContent = message;
+      summary.classList.toggle('is-warning', !running);
+    }
+    return health;
+  } catch (error) {
+    if (summary) {
+      summary.textContent = String(error?.message || error || '');
+      summary.classList.add('is-warning');
+    }
+    return null;
+  }
+}
+
+// The service's log, read through the service itself: the window never opens a
+// protected file, and the service removes secrets before answering.
+async function showServiceLogs() {
+  const output = document.getElementById('service-log-output');
+  const result = document.getElementById('diagnostics-copy-result');
+  if (!output) return;
+  output.classList.remove('hidden');
+  output.textContent = uiText('Читаем журнал службы…', 'Reading the service log…');
+  try {
+    const logs = await invoke('service_logs', { maxBytes: 65536 });
+    const text = String(logs?.text || '').trim();
+    output.textContent = text || uiText('Служба не записала ни одной строки.',
+      'The service has logged nothing yet.');
+    if (result) {
+      result.textContent = logs?.disk_unavailable
+        ? uiText('Журнал хранится только в памяти службы.', 'The log is held in service memory only.')
+        : logs?.truncated
+          ? uiText('Показаны последние строки журнала.', 'The newest log lines are shown.')
+          : '';
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      // Copying is a convenience; the text is already on screen.
+    }
+  } catch (error) {
+    output.textContent = uiText('Не удалось прочитать журнал службы.',
+      'The service log could not be read.');
+    if (result) result.textContent = String(error?.message || error || '');
+  }
+}
+
 // Local health report, explicitly distinct from verified internet egress.
 async function refreshVpnHealth() {
   const details = document.getElementById('vpn-health-details');
@@ -2420,11 +2549,15 @@ async function refreshVpnHealth() {
     // Локальные признаки туннеля без выхода наружу: адаптер, маршрут и DNS
     // работают, но внешний проверяющий сервис не ответил. Это не ошибка.
     const runtimeHealthy = report?.runtime_healthy === true;
+    // IPv6 is protected when the TUN carries it, when the network has no IPv6
+    // at all, or when an older report only proved the TUN route.
+    const ipv6Ok = report?.ipv6_protected === true || report?.physical_ipv6 === false ||
+      (report?.ipv6_protected == null && report?.ipv6_default === true);
     const localPathHealthy = report?.adapter === 'up' && report?.ipv4_default === true &&
-      report?.effective_ipv4 === true && report?.dns_resolution === true;
+      report?.effective_ipv4 === true && report?.dns_resolution === true && ipv6Ok;
     const lines = [
       uiText('Процесс Xray: ', 'Xray process: ') +
-        checked(report?.process_tracked, uiText('запущен приложением', 'managed by app'), uiText('не запущен', 'not running')),
+        checked(report?.process_tracked, uiText('управляется службой VPN', 'supervised by the VPN service'), uiText('не запущен', 'not running')),
       uiText('Адаптер TUN: ', 'TUN adapter: ') + adapter,
       uiText('Маршрут IPv4: ', 'IPv4 route: ') +
         checked(report?.ipv4_default, uiText('установлен', 'installed'), uiText('отсутствует', 'missing')),
@@ -2434,6 +2567,12 @@ async function refreshVpnHealth() {
           : uiText('последняя очистка подтверждена', 'last cleanup confirmed')),
       uiText('Маршрут IPv6: ', 'IPv6 route: ') +
         checked(report?.ipv6_default, uiText('установлен', 'installed'), uiText('отсутствует', 'missing')),
+      uiText('Защита IPv6: ', 'IPv6 protection: ') +
+        (report?.physical_ipv6 === false
+          ? uiText('в этой сети нет IPv6 — утечки нет', 'no IPv6 on this network — no leak')
+          : ipv6Ok
+            ? uiText('трафик IPv6 идёт через VPN', 'IPv6 traffic goes through the VPN')
+            : uiText('IPv6 может идти мимо VPN', 'IPv6 may bypass the VPN')),
       uiText('Выбранный маршрут IPv4: ', 'Selected IPv4 route: ') +
         checked(report?.effective_ipv4, uiText('через ByMeVPN TUN', 'via ByMeVPN TUN'),
           uiText('мимо VPN — трафик идёт напрямую', 'bypasses the VPN — traffic goes direct')),
@@ -3940,10 +4079,25 @@ function serverLatencyPresentation(server) {
       : latency === -3 ? uiText('Проверяем…', 'Checking…')
         : latency === -4 ? uiText('В очереди', 'Queued')
           : uiText('Не проверен', 'Not tested');
+  // The value is the median of several handshakes, never the luckiest one. The
+  // range and the share of failed attempts travel with it, so a jumpy
+  // connection is visible instead of being hidden behind one number.
+  const min = Number(server?.rtt_min_ms) || 0;
+  const max = Number(server?.rtt_max_ms) || 0;
+  const loss = Number(server?.rtt_loss_percent) || 0;
+  const viaVpn = server?.ping_method === 'vpn_https';
+  const range = min > 0 && max > min ? uiText(`, от ${min} до ${max} ms`, `, ${min} to ${max} ms`) : '';
+  const unstable = loss > 0
+    ? uiText(`, не ответило ${loss}% попыток`, `, ${loss}% of attempts did not answer`)
+    : '';
   const title = latency > 0
-    ? uiText('Сетевая задержка до сервера (TCP)', 'Network round trip to the server (TCP)')
+    ? (viaVpn
+      ? uiText(`Задержка через VPN: медиана ${latency} ms${range}${unstable}`,
+        `Latency through the VPN: median ${latency} ms${range}${unstable}`)
+      : uiText(`Сетевая задержка до сервера (TCP): медиана ${latency} ms${range}${unstable}`,
+        `Round trip to the server (TCP): median ${latency} ms${range}${unstable}`))
     : label;
-  return { latency, tone, label, title, aria: latency > 0 ? `${title}: ${latency} ms` : label };
+  return { latency, tone, label, title, aria: latency > 0 ? `${title}` : label };
 }
 
 // Linux desktops draw no colour flag emoji, so a flag is painted in CSS from the ISO
@@ -4674,6 +4828,113 @@ async function reconnectForSplitTunnel() {
   if (!state.vpnConnected) await toggleVpn();
 }
 
+// The kernel kill switch lives in the privileged service. This client only
+// reads and toggles it, and it never claims protection the service has not
+// verified.
+function killSwitchDescription(status) {
+  const value = status && status.kill_switch ? status.kill_switch.state : '';
+  switch (value) {
+    case 'disabled':
+      return uiText(I18N.ru.killswitch_off, I18N.en.killswitch_off);
+    case 'arming':
+      return uiText(I18N.ru.killswitch_arming, I18N.en.killswitch_arming);
+    case 'active':
+      return uiText(I18N.ru.killswitch_active, I18N.en.killswitch_active);
+    case 'recovering':
+      return uiText(I18N.ru.killswitch_recovering, I18N.en.killswitch_recovering);
+    case 'failed':
+      return uiText(I18N.ru.killswitch_failed, I18N.en.killswitch_failed);
+    case 'recovery_required':
+      return uiText(I18N.ru.killswitch_recovery, I18N.en.killswitch_recovery);
+    default:
+      return uiText('Проверяем состояние…', 'Checking the current state…');
+  }
+}
+
+function applyKillSwitchStatus(status) {
+  const input = document.getElementById('set-killswitch');
+  const label = document.getElementById('killswitch-status');
+  state.killSwitchStatus = status;
+  if (input) {
+    input.checked = !!(status && status.kill_switch && status.kill_switch.requested);
+    input.disabled = false;
+  }
+  if (label) label.textContent = killSwitchDescription(status);
+}
+
+// The service is the only source of VPN, routing and protection state. This
+// client displays what the service measured and never derives it itself.
+function serviceStatusText(status) {
+  const vpn = status && status.vpn ? status.vpn : null;
+  if (!vpn) return uiText(I18N.ru.service_unavailable, I18N.en.service_unavailable);
+  const connection = vpn.connected
+    ? uiText(I18N.ru.service_connected, I18N.en.service_connected)
+    : vpn.state === 'failed'
+      ? uiText(I18N.ru.service_failed, I18N.en.service_failed)
+      : uiText(I18N.ru.service_ready, I18N.en.service_ready);
+  const parts = [
+    `VPN: ${connection}`,
+    vpn.routes_v4
+      ? uiText(I18N.ru.service_ipv4_inside, I18N.en.service_ipv4_inside)
+      : uiText(I18N.ru.service_ipv4_outside, I18N.en.service_ipv4_outside),
+    vpn.ipv6_protected
+      ? uiText(I18N.ru.service_ipv6_inside, I18N.en.service_ipv6_inside)
+      : uiText(I18N.ru.service_ipv6_outside, I18N.en.service_ipv6_outside),
+    vpn.dns_servers > 0
+      ? uiText(I18N.ru.service_dns_inside, I18N.en.service_dns_inside)
+      : uiText(I18N.ru.service_dns_outside, I18N.en.service_dns_outside)
+  ];
+  return parts.join(' · ');
+}
+
+async function refreshServiceStatus() {
+  const label = document.getElementById('service-status');
+  if (!label) return;
+  try {
+    const status = await invoke('service_status');
+    label.textContent = serviceStatusText(status);
+  } catch (_) {
+    label.textContent = uiText(I18N.ru.service_unavailable, I18N.en.service_unavailable);
+  }
+}
+
+async function refreshKillSwitchStatus() {
+  const input = document.getElementById('set-killswitch');
+  const label = document.getElementById('killswitch-status');
+  try {
+    const status = await invoke('kill_switch_status');
+    applyKillSwitchStatus(status);
+  } catch (_) {
+    state.killSwitchStatus = null;
+    if (input) {
+      input.checked = false;
+      input.disabled = true;
+    }
+    if (label) label.textContent = uiText(I18N.ru.killswitch_unavailable, I18N.en.killswitch_unavailable);
+  }
+}
+
+async function setKillSwitchEnabled(enabled) {
+  const input = document.getElementById('set-killswitch');
+  if (input) input.disabled = true;
+  try {
+    const status = await invoke('kill_switch_set', { enabled });
+    applyKillSwitchStatus(status);
+    state.settings.killSwitch = enabled;
+    try {
+      await invoke('save_setting', { key: 'killSwitch', value: enabled });
+    } catch (_) {
+      // The kernel state is what matters; the preference is retried next time.
+    }
+  } catch (error) {
+    showToast(typeof error === 'string' ? error
+      : uiText('Не удалось изменить защиту.', 'Could not change protection.'), true);
+    await refreshKillSwitchStatus();
+  } finally {
+    if (input) input.disabled = false;
+  }
+}
+
 // Settings Persistence
 async function handleSettingChange(key, value) {
   const previous = state.settings[key];
@@ -4749,10 +5010,142 @@ const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 let pendingUpdate = null;
 let dismissedUpdateVersion = '';
 let updateCheckTimer = null;
+let updateProgressBound = false;
+// The last real update step, so a repaint never falls back to "not started".
+let updateProgressState = null;
 
 function setUpdateStatus(message) {
   const status = document.getElementById('update-check-status');
   if (status) status.textContent = message;
+}
+
+function formatUpdateBytes(value) {
+  const bytes = Number(value) || 0;
+  if (bytes <= 0) return '';
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+// The native side reports each real step with the bytes it has on disk, the
+// installer size and the speed over the last second. Nothing here invents a
+// percentage, and a step without a measurable share keeps the bar indeterminate.
+function renderUpdateProgress(payload) {
+  if (!payload) return;
+  updateProgressState = {...updateProgressState, ...payload};
+  const progress = document.getElementById('update-progress');
+  const track = progress?.querySelector('.update-progress-track');
+  const bar = document.getElementById('update-progress-bar');
+  const detail = document.getElementById('update-progress-detail');
+  const text = effectiveLanguage() === 'en' ? payload.en : payload.ru;
+  if (typeof text === 'string' && text) {
+    setUpdateStatus(text);
+    const bannerText = document.getElementById('update-banner-text');
+    if (bannerText && state.updateInstalling) bannerText.textContent = text;
+  }
+  if (!progress) return;
+  progress.classList.remove('hidden');
+  const total = Number(payload.total) || 0;
+  const received = Number(payload.received) || 0;
+  const percent = Math.max(0, Math.min(100, Number(payload.percent) || 0));
+  const measurable = total > 0 && received > 0;
+  progress.classList.toggle('is-indeterminate', !measurable);
+  if (measurable) {
+    if (bar) bar.style.width = `${percent}%`;
+    track?.setAttribute('aria-valuenow', String(percent));
+  } else {
+    if (bar) bar.style.width = '0%';
+    track?.setAttribute('aria-valuenow', '0');
+  }
+  if (detail) {
+    const size = measurable
+      ? `${formatUpdateBytes(received)} / ${formatUpdateBytes(total)}`
+      : '';
+    const speed = Number(payload.bytes_per_second) > 0
+      ? `${formatUpdateBytes(payload.bytes_per_second)}/s`
+      : '';
+    const parts = [measurable ? `${percent}%` : '', size, speed].filter(Boolean);
+    detail.textContent = parts.join(' · ');
+  }
+}
+
+function bindUpdateProgress() {
+  if (updateProgressBound) return;
+  const listen = window.__TAURI__?.event?.listen;
+  if (typeof listen !== 'function') return;
+  updateProgressBound = true;
+  const progress = listen('update-progress', event => renderUpdateProgress(event?.payload));
+  if (progress && typeof progress.catch === 'function') {
+    progress.catch(() => { updateProgressBound = false; });
+  }
+  // The native side reports the verified outcome of an attempt, including one
+  // that finished while this window was closed for the installation.
+  const outcome = listen('update-state', event => applyUpdateSnapshot(event?.payload, {notify: true}));
+  if (outcome && typeof outcome.catch === 'function') outcome.catch(() => {});
+}
+
+function setUpdateBanner({title, text, tone = '', actions = false}) {
+  const banner = document.getElementById('update-banner');
+  if (!banner) return;
+  banner.classList.toggle('hidden', false);
+  banner.classList.toggle('is-error', tone === 'error');
+  banner.classList.toggle('is-done', tone === 'done');
+  const heading = document.getElementById('update-banner-title');
+  const body = document.getElementById('update-banner-text');
+  if (heading) heading.textContent = title;
+  if (body) body.textContent = text;
+  const buttons = document.getElementById('update-banner-actions');
+  if (buttons) buttons.classList.toggle('hidden', !actions);
+  const progress = document.getElementById('update-progress');
+  if (!state.updateInstalling && progress) progress.classList.add('hidden');
+}
+
+// A finished attempt is shown only after the native side has verified the new
+// version, the service and the pipe. "Installed" is never claimed by the UI
+// because a command returned.
+function applyUpdateSnapshot(snapshot, {notify = false} = {}) {
+  const phase = String(snapshot?.phase || '');
+  if (!phase || phase === 'idle') return;
+  const version = String(snapshot?.version || '');
+  if (phase === 'succeeded') {
+    dismissedUpdateVersion = version;
+    pendingUpdate = null;
+    renderUpdateBanner();
+    setUpdateBanner({
+      title: uiText('Обновление установлено', 'The update is installed'),
+      text: uiText(`ByMeVPN ${version} установлен и проверен.`,
+        `ByMeVPN ${version} is installed and verified.`),
+      tone: 'done',
+      actions: false,
+    });
+    if (notify) showToast(uiText(`ByMeVPN обновлён до ${version}.`,
+      `ByMeVPN was updated to ${version}.`));
+    void acknowledgeUpdate();
+    return;
+  }
+  if (phase === 'failed' || phase === 'rolled_back') {
+    const message = String(snapshot?.message || '').trim() || uiText(
+      'Обновление не установилось. Приложение продолжает работать.',
+      'The update was not installed. The app keeps working.');
+    setUpdateBanner({
+      title: phase === 'rolled_back'
+        ? uiText('Обновление отменено', 'The update was cancelled')
+        : uiText('Обновление не установилось', 'The update failed'),
+      text: message,
+      tone: 'error',
+      actions: !!pendingUpdate,
+    });
+    if (notify) showToast(message, true);
+    void acknowledgeUpdate();
+  }
+}
+
+async function acknowledgeUpdate() {
+  try {
+    await invoke('update_acknowledge');
+  } catch (_) {
+    // The record is only a notice; failing to clear it changes nothing else.
+  }
 }
 
 function renderUpdateBanner() {
@@ -4761,12 +5154,24 @@ function renderUpdateBanner() {
   const show = !!pendingUpdate && dismissedUpdateVersion !== pendingUpdate.version;
   banner.classList.toggle('hidden', !show);
   if (!show) return;
+  if (state.updateInstalling) return;
+  banner.classList.remove('is-error', 'is-done');
   const title = document.getElementById('update-banner-title');
   const text = document.getElementById('update-banner-text');
   if (title) title.textContent = uiText(`Доступно обновление ${pendingUpdate.version}`,
     `Update ${pendingUpdate.version} is available`);
-  if (text) text.textContent = uiText('Приложение обновится само, ничего скачивать не нужно.',
-    'The app updates itself; nothing to download.');
+  if (text) {
+    const size = formatUpdateBytes(pendingUpdate.size);
+    text.textContent = size
+      ? uiText(`Приложение скачает и установит обновление само (${size}).`,
+        `The app will download and install it by itself (${size}).`)
+      : uiText('Приложение обновится само, ничего скачивать не нужно.',
+        'The app updates itself; nothing to download.');
+  }
+  const buttons = document.getElementById('update-banner-actions');
+  if (buttons) buttons.classList.remove('hidden');
+  const progress = document.getElementById('update-progress');
+  if (progress) progress.classList.add('hidden');
 }
 
 async function checkForUpdates({ manual = false } = {}) {
@@ -4798,24 +5203,47 @@ async function installAvailableUpdate() {
   if (!pendingUpdate || state.updateInstalling) return;
   const button = document.getElementById('btn-update-install');
   state.updateInstalling = true;
+  updateProgressState = null;
+  bindUpdateProgress();
   if (button) {
     button.disabled = true;
     button.textContent = uiText('Обновляем…', 'Updating…');
   }
-  setUpdateStatus(uiText('Скачиваем и устанавливаем обновление…', 'Downloading and installing the update…'));
+  const later = document.getElementById('btn-update-later');
+  if (later) later.disabled = true;
+  renderUpdateBanner();
+  setUpdateBanner({
+    title: uiText(`Обновляем ByMeVPN до ${pendingUpdate.version}`,
+      `Updating ByMeVPN to ${pendingUpdate.version}`),
+    text: uiText('Загрузка начнётся сейчас. Это окно само откроется снова.',
+      'The download starts now. This window reopens by itself.'),
+    actions: false,
+  });
+  setUpdateStatus(uiText('Скачиваем обновление…', 'Downloading the update…'));
   try {
+    // Resolves only once the helper has confirmed it owns the installation, so
+    // the window is never closed by a download or verification that failed.
     await invoke('update_install', { version: pendingUpdate.version });
-    showToast(uiText('Обновление устанавливается. Приложение перезапустится.',
-      'The update is installing. The app will restart.'));
+    const title = document.getElementById('update-banner-title');
+    const text = document.getElementById('update-banner-text');
+    if (title) title.textContent = uiText('Устанавливаем обновление',
+      'Installing the update');
+    if (text) {
+      text.textContent = uiText('Приложение сейчас закроется, установит обновление и запустится снова само.',
+        'The app will close, install the update and start again by itself.');
+    }
+    setUpdateStatus(uiText('Передаём установку…', 'Handing over to the installer…'));
   } catch (error) {
     state.updateInstalling = false;
     if (button) {
       button.disabled = false;
       button.textContent = uiText('Обновить', 'Update');
     }
+    if (later) later.disabled = false;
     setUpdateStatus(uiText('Обновление не установилось', 'The update was not installed'));
     showToast(error?.message || uiText('Не удалось установить обновление.',
       'Could not install the update.'), true);
+    renderUpdateBanner();
   }
 }
 
@@ -4824,11 +5252,24 @@ function dismissUpdateBanner() {
   renderUpdateBanner();
 }
 
+// The stored outcome of the last attempt, so a window that opens after an
+// installation reports what happened instead of looking untouched.
+async function loadUpdateOutcome() {
+  try {
+    const snapshot = await invoke('update_status');
+    applyUpdateSnapshot(snapshot, {notify: true});
+  } catch (_) {
+    // Without the record the window simply shows no update notice.
+  }
+}
+
 function scheduleUpdateChecks() {
   if (updateCheckTimer) {
     clearInterval(updateCheckTimer);
     updateCheckTimer = null;
   }
+  bindUpdateProgress();
+  void loadUpdateOutcome();
   if (state.settings.backgroundUpdates === false) return;
   void checkForUpdates();
   updateCheckTimer = setInterval(() => { void checkForUpdates(); }, UPDATE_CHECK_INTERVAL_MS);

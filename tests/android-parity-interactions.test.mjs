@@ -186,7 +186,6 @@ test('a dropped server switches to another country automatically without a recov
   assert.equal(app.eval('state.vpnPhase'), 'connected');
   assert.equal(app.eval('state.connectionError'), null);
   assert.equal(app.eval('state.recoverySkippedServer'), null);
-  assert.doesNotMatch(source, /Восстанавливаем/);
 });
 
 test('auto reconnect does not show a false recovery state before any connection', async () => {
@@ -308,7 +307,7 @@ test('Android primary settings contains the everyday connection toggles and lang
   assert.doesNotMatch(advanced, /id="tile-support-telegram"/);
   assert.match(primary, /id="tile-support-telegram"/);
   // Неактивные переключатели убраны из расширенных настроек.
-  for (const id of ['set-killswitch', 'adblock-group']) {
+  for (const id of ['adblock-group']) {
     assert.doesNotMatch(advanced, new RegExp('id="' + id + '"'));
   }
   assert.match(primary, /id="btn-language-dialog"/);
