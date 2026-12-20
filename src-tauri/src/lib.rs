@@ -4,6 +4,7 @@ pub mod desktop_entry;
 pub mod egress;
 pub mod google_desktop;
 pub mod installed_apps;
+pub mod latency;
 pub mod net_watch;
 pub mod paths;
 pub mod service;
